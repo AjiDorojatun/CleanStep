@@ -182,11 +182,10 @@
         <div class="error-msg" id="error-msg"></div>
 
         <!-- Submit -->
-        <button class="btn-wa" type="button" onclick="kirimPesanan()">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Kirim Pesanan via WhatsApp
+        <button class="btn-wa" type="button" onclick="tambahPesanan()" style="background:var(--brown-2);">
+          ➕ Tambah ke Daftar Pesanan
         </button>
-        <p class="wa-note">Pesanan akan dikirim ke WhatsApp kami dan segera dikonfirmasi oleh tim.</p>
+        <p class="wa-note">Tambahkan pesanan ke daftar, lalu kirim semuanya sekaligus ke WhatsApp kami.</p>
 
       </div>
     </div>
@@ -237,6 +236,24 @@
   </div>
 </section>
 
+<!-- DAFTAR PESANAN -->
+<section class="section" style="padding-top:0;">
+  <div class="order-list-section" id="order-list-section">
+    <h2 class="order-list-title">Daftar Pesanan</h2>
+    <div class="order-list" id="order-list">
+      <div class="order-list-empty" id="order-empty">Belum ada pesanan. Isi form di atas lalu klik "Tambah ke Daftar".</div>
+    </div>
+    <div class="order-total-row" id="order-total-row" style="display:none;">
+      <span class="order-total-label">Total:</span>
+      <span class="order-total-amount" id="order-total-amount">Rp 0</span>
+    </div>
+    <button class="btn-wa-all" id="btn-wa-all" onclick="kirimSemuaWA()" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Kirim Semua ke WhatsApp
+    </button>
+  </div>
+</section>
+
 <footer>
   <div class="footer-logo">Clean<span>Step</span></div>
   <div class="footer-nav">
@@ -247,6 +264,17 @@
 </footer>
 
 <script>
+  // Price map
+  const hargaMap = {
+    'Fast Cleaning (Rp 30.000)': 30000,
+    'Deep Cleaning (Rp 50.000)': 50000,
+    'Premium Treatment (Rp 90.000)': 90000,
+    'Unyellowing (Rp 100.000)': 100000,
+    'Repaint / Cat Sepatu (Rp 185.000)': 185000,
+  };
+
+  let pesananList = [];
+
   function changeQty(dir) {
     const el = document.getElementById('jumlah');
     let val = parseInt(el.value) + dir;
@@ -255,11 +283,15 @@
     el.value = val;
   }
 
-  function kirimPesanan() {
+  function formatRupiah(n) {
+    return 'Rp ' + n.toLocaleString('id-ID');
+  }
+
+  function tambahPesanan() {
     const nama     = document.getElementById('nama').value.trim();
     const hp       = document.getElementById('hp').value.trim();
     const alamat   = document.getElementById('alamat').value.trim();
-    const jumlah   = document.getElementById('jumlah').value;
+    const jumlah   = parseInt(document.getElementById('jumlah').value);
     const voucher  = document.getElementById('voucher').value.trim();
     const catatan  = document.getElementById('catatan').value.trim();
 
@@ -269,36 +301,100 @@
     const errEl = document.getElementById('error-msg');
     errEl.textContent = '';
 
-    // Validasi
-    if (!nama)       { showError('Nama lengkap wajib diisi.'); return; }
-    if (!hp)         { showError('Nomor WhatsApp wajib diisi.'); return; }
-    if (!alamat)     { showError('Alamat lengkap wajib diisi.'); return; }
-    if (!layananEl)  { showError('Silakan pilih jenis layanan terlebih dahulu.'); return; }
+    if (!nama)      { showError('Nama lengkap wajib diisi.'); return; }
+    if (!hp)        { showError('Nomor WhatsApp wajib diisi.'); return; }
+    if (!alamat)    { showError('Alamat lengkap wajib diisi.'); return; }
+    if (!layananEl) { showError('Silakan pilih jenis layanan terlebih dahulu.'); return; }
 
     const layanan   = layananEl.value;
     const antjemput = antjemputEl ? antjemputEl.value : 'Tidak';
+    const harga     = hargaMap[layanan] || 0;
+    const subtotal  = harga * jumlah;
 
-    // Susun pesan WhatsApp
-    const baris = [
-      'Halo CleanStep! Saya ingin memesan layanan cuci sepatu.',
-      '',
-      '*DETAIL PESANAN*',
-      '----------------------------',
-      'Nama         : ' + nama,
-      'No. HP       : ' + hp,
-      'Alamat       : ' + alamat,
-      'Layanan      : ' + layanan,
-      'Jumlah       : ' + jumlah + ' pasang',
-      'Antar Jemput : ' + antjemput,
-    ];
-    if (voucher) baris.push('Voucher      : ' + voucher.toUpperCase());
-    if (catatan) baris.push('Catatan      : ' + catatan);
-    baris.push('----------------------------');
-    baris.push('Mohon konfirmasi pesanan saya. Terima kasih!');
+    pesananList.push({ nama, hp, alamat, layanan, jumlah, antjemput, voucher, catatan, harga, subtotal });
+    renderDaftarPesanan();
+    // Scroll ke daftar
+    document.getElementById('order-list-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
-    const pesan = baris.join('\n');
+  function renderDaftarPesanan() {
+    const list = document.getElementById('order-list');
+    const empty = document.getElementById('order-empty');
+    const totalRow = document.getElementById('order-total-row');
+    const btnWaAll = document.getElementById('btn-wa-all');
+
+    if (pesananList.length === 0) {
+      list.innerHTML = '';
+      list.appendChild(empty);
+      empty.style.display = '';
+      totalRow.style.display = 'none';
+      btnWaAll.disabled = true;
+      return;
+    }
+
+    empty.style.display = 'none';
+    list.innerHTML = '';
+
+    let total = 0;
+    pesananList.forEach((p, i) => {
+      total += p.subtotal;
+      const div = document.createElement('div');
+      div.className = 'order-item';
+      div.innerHTML = `
+        <div class="order-item-header">
+          <div><span class="order-item-name">${p.nama}</span> <span class="order-item-hp">(${p.hp})</span></div>
+        </div>
+        <div class="order-item-row">Alamat: <span>${p.alamat}</span></div>
+        <div class="order-item-row">Layanan: <span>${p.layanan}</span></div>
+        <div class="order-item-row">Antar Jemput: <span>${p.antjemput}</span></div>
+        <div class="order-item-row">Qty: <span>${p.jumlah} pasang</span></div>
+        <div class="order-item-row">Harga: <span>${formatRupiah(p.harga)}</span></div>
+        ${p.voucher ? `<div class="order-item-row">Voucher: <span>${p.voucher.toUpperCase()}</span></div>` : ''}
+        <div class="order-item-subtotal">Subtotal: <strong>${formatRupiah(p.subtotal)}</strong></div>
+        ${p.catatan ? `<div class="order-item-catatan">Pesan: ${p.catatan}</div>` : ''}
+        <button class="btn-hapus" onclick="hapusPesanan(${i})">Hapus</button>
+      `;
+      list.appendChild(div);
+    });
+
+    document.getElementById('order-total-amount').textContent = formatRupiah(total);
+    totalRow.style.display = 'flex';
+    btnWaAll.disabled = false;
+  }
+
+  function hapusPesanan(i) {
+    pesananList.splice(i, 1);
+    renderDaftarPesanan();
+  }
+
+  function kirimSemuaWA() {
+    if (pesananList.length === 0) return;
+    const baris = ['Halo CleanStep! Berikut daftar pesanan kami:', ''];
+    let total = 0;
+
+    pesananList.forEach((p, i) => {
+      total += p.subtotal;
+      baris.push(`*PESANAN ${i + 1}*`);
+      baris.push('----------------------------');
+      baris.push('Nama         : ' + p.nama);
+      baris.push('No. HP       : ' + p.hp);
+      baris.push('Alamat       : ' + p.alamat);
+      baris.push('Layanan      : ' + p.layanan);
+      baris.push('Jumlah       : ' + p.jumlah + ' pasang');
+      baris.push('Antar Jemput : ' + p.antjemput);
+      if (p.voucher) baris.push('Voucher      : ' + p.voucher.toUpperCase());
+      if (p.catatan) baris.push('Catatan      : ' + p.catatan);
+      baris.push('Subtotal     : ' + formatRupiah(p.subtotal));
+      baris.push('');
+    });
+
+    baris.push('============================');
+    baris.push('*TOTAL: ' + formatRupiah(total) + '*');
+    baris.push('============================');
+    baris.push('Mohon konfirmasi pesanan kami. Terima kasih!');
+
     const noWA = '6285785982461';
-    const url  = 'https://wa.me/' + noWA + '?text=' + encodeURIComponent(pesan);
+    const url  = 'https://wa.me/' + noWA + '?text=' + encodeURIComponent(baris.join('\n'));
     window.open(url, '_blank');
   }
 
@@ -308,7 +404,6 @@
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  // Scroll nav
   window.addEventListener('scroll', () => {
     document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 30);
   });
