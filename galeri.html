@@ -44,62 +44,48 @@
 
   <div class="gallery-grid" id="gallery-grid">
 
-    <!-- ============================================================
-         CARA PASANG GAMBAR DI GALERI:
-         Tambah style="background-image: url('image/namafile.jpg')"
-         pada setiap .gallery-bg, lalu hapus emoji di dalamnya.
-         ============================================================ -->
-
-    <!-- Item 1: Nike Air Max → image/galeri-nike.jpg -->
     <div class="gallery-item" data-cat="fast-cleaning"
          onclick="openLightbox('image/galeri-nike.jpg','Nike Air Max','Fast Cleaning - Hasil bersih menyeluruh pada upper dan midsole.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#F8CAA0,#CF8A4F); background-image: url('image/image2.jpg')"></div>
       <div class="gallery-overlay"><div class="gallery-overlay-title">Nike Air Max</div><div class="gallery-overlay-tag">Fast Cleaning</div></div>
     </div>
 
-    <!-- Item 2: Adidas Stan Smith → image/galeri-adidas.jpg -->
     <div class="gallery-item" data-cat="deep-cleaning"
          onclick="openLightbox('image/adidasstansmith.jpg','Adidas Stan Smith','Deep Cleaning - Bersih sempurna dari ujung ke ujung.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#F7DBBB,#93502A); background-image: url('image/adidasstansmith.jpg')"></div>
       <div class="gallery-overlay"><div class="gallery-overlay-title">Adidas Stan Smith</div><div class="gallery-overlay-tag">Deep Cleaning</div></div>
     </div>
 
-    <!-- Item 3: Sepatu Kulit → image/galeri-kulit.jpg -->
     <div class="gallery-item" data-cat="premium"
          onclick="openLightbox('image/galeri-kulit.jpg','Sepatu Kulit Formal','Premium Treatment - Perawatan khusus bahan kulit asli.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#301E14,#CF8A4F); background-image: url('image/sepatukulit.png')"></div>
       <div class="gallery-overlay"><div class="gallery-overlay-title">Sepatu Kulit Formal</div><div class="gallery-overlay-tag">Premium Treatment</div></div>
     </div>
 
-    <!-- Item 4: Converse → image/galeri-converse.jpg -->
     <div class="gallery-item" data-cat="unyellowing"
          onclick="openLightbox('image/galeri-converse.jpg','Converse Chuck Taylor','Unyellowing - Sol putih kembali cerah seperti baru.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#F8CAA0,#F7DBBB); background-image: url('image/conversechuck.jpg')"></div>
       <div class="gallery-overlay"><div class="gallery-overlay-title">Converse Chuck Taylor</div><div class="gallery-overlay-tag">Unyellowing</div></div>
     </div>
 
-    <!-- Item 5: Jordan 1 → image/galeri-jordan.jpg -->
     <div class="gallery-item" data-cat="repaint"
          onclick="openLightbox('image/galeri-jordan.jpg','Jordan 1 Custom','Repaint - Warna awal dikembalikan sempurna.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#93502A,#301E14); background-image: url('image/jordanrepaint.jpeg')"></div>
       <div class="gallery-overlay"><div class="gallery-overlay-title">Jordan 1 Custom</div><div class="gallery-overlay-tag">Repaint</div></div>
     </div>
 
-    <!-- Item 6: Vans Old Skool → image/galeri-vans.jpg -->
     <div class="gallery-item" data-cat="fast-cleaning"
          onclick="openLightbox('image/galeri-vans.jpg','Vans Old Skool','Fast Cleaning - Bersih cepat, bisa ditunggu.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#F7DBBB,#CF8A4F); background-image: url('image/vansoldskool.jpeg')"></div>
       <div class="gallery-overlay"><div class="gallery-overlay-title">Vans Old Skool</div><div class="gallery-overlay-tag">Fast Cleaning</div></div>
     </div>
 
-    <!-- Item 7: New Balance → image/galeri-nb.jpg -->
     <div class="gallery-item" data-cat="deep-cleaning"
          onclick="openLightbox('image/galeri-nb.jpg','New Balance 574','Deep Cleaning - Detail dan menyeluruh.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#CF8A4F,#93502A); background-image: url('image/newbalance.jpeg')"></div>
       <div class="gallery-overlay"><div class="gallery-overlay-title">New Balance 574</div><div class="gallery-overlay-tag">Deep Cleaning</div></div>
     </div>
 
-    <!-- Item 8: Sepatu Suede → image/galeri-suede.jpg -->
     <div class="gallery-item" data-cat="premium"
          onclick="openLightbox('image/galeri-suede.jpg','Sepatu Suede Kantor','Premium Treatment - Suede bersih tanpa kerusakan serat.')">
       <div class="gallery-bg" style="background: linear-gradient(135deg,#301E14,#93502A); background-image: url('image/pumasuedee.jpg')"></div>
@@ -109,7 +95,6 @@
   </div>
 </section>
 
-<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
   <button class="lightbox-close" onclick="closeLightbox()">✕</button>
   <div class="lightbox-inner">
@@ -140,7 +125,6 @@ function filterGallery(cat, btn) {
   });
 }
 
-// openLightbox sekarang menerima path gambar
 function openLightbox(imgSrc, title, desc) {
   const lb = document.getElementById('lb-img');
   lb.style.backgroundImage = imgSrc ? `url('${imgSrc}')` : '';

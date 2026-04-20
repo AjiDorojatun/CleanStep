@@ -69,13 +69,11 @@
           </div>
         </div>
 
-        <!-- Jenis Layanan + Qty (multi-pilih) -->
         <div class="field-group">
           <label class="field-label">Pilih Layanan & Jumlah <span class="required">*</span></label>
           <p style="font-size:0.82rem;color:var(--brown-2);margin-bottom:0.8rem;">Centang layanan yang diinginkan dan atur jumlah pasang masing-masing.</p>
           <div class="service-options" id="service-options">
 
-            <!-- Fast Cleaning -->
             <div class="service-opt-multi" id="opt-fast">
               <label class="service-opt-check-label">
                 <input type="checkbox" class="layanan-cb" data-nama="Fast Cleaning" data-harga="30000" onchange="toggleQty('fast')">
@@ -98,7 +96,6 @@
               </div>
             </div>
 
-            <!-- Deep Cleaning -->
             <div class="service-opt-multi" id="opt-deep">
               <label class="service-opt-check-label">
                 <input type="checkbox" class="layanan-cb" data-nama="Deep Cleaning" data-harga="50000" onchange="toggleQty('deep')">
@@ -121,7 +118,6 @@
               </div>
             </div>
 
-            <!-- Premium Treatment -->
             <div class="service-opt-multi" id="opt-premium">
               <label class="service-opt-check-label">
                 <input type="checkbox" class="layanan-cb" data-nama="Premium Treatment" data-harga="90000" onchange="toggleQty('premium')">
@@ -144,7 +140,6 @@
               </div>
             </div>
 
-            <!-- Unyellowing -->
             <div class="service-opt-multi" id="opt-unye">
               <label class="service-opt-check-label">
                 <input type="checkbox" class="layanan-cb" data-nama="Unyellowing" data-harga="100000" onchange="toggleQty('unye')">
@@ -167,7 +162,6 @@
               </div>
             </div>
 
-            <!-- Repaint -->
             <div class="service-opt-multi" id="opt-repaint">
               <label class="service-opt-check-label">
                 <input type="checkbox" class="layanan-cb" data-nama="Repaint / Cat Sepatu" data-harga="185000" onchange="toggleQty('repaint')">
@@ -192,13 +186,11 @@
 
           </div>
 
-          <!-- Ringkasan estimasi harga -->
           <div id="harga-preview" style="display:none; margin-top:1rem; padding:12px 16px; background:var(--brown-5); border-radius:var(--radius-sm); font-size:0.88rem; color:var(--brown-3);">
             <strong>Estimasi Total:</strong> <span id="harga-preview-total" style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--brown-1);"></span>
           </div>
         </div>
 
-        <!-- Antar Jemput -->
         <div class="field-group">
           <label class="field-label">Layanan Antar Jemput</label>
           <div class="antjemput-options">
@@ -220,7 +212,6 @@
           </div>
         </div>
 
-        <!-- Catatan -->
         <div class="field-group">
           <label class="field-label" for="catatan">Catatan Tambahan <span class="optional">(opsional)</span></label>
           <div class="input-wrap input-wrap--textarea">
@@ -229,10 +220,8 @@
           </div>
         </div>
 
-        <!-- Error msg -->
         <div class="error-msg" id="error-msg"></div>
 
-        <!-- Submit -->
         <button class="btn-wa" type="button" onclick="tambahPesanan()" style="background:var(--brown-2);">
           ➕ Tambah ke Daftar Pesanan
         </button>
@@ -241,7 +230,6 @@
       </div>
     </div>
 
-    <!-- INFO PANEL -->
     <aside class="info-panel">
 
       <div class="info-card info-card--wa">
@@ -280,7 +268,6 @@
   </div>
 </section>
 
-<!-- DAFTAR PESANAN -->
 <section class="section" style="padding-top:0;">
   <div class="order-list-section" id="order-list-section">
     <h2 class="order-list-title">Daftar Pesanan</h2>
@@ -308,9 +295,7 @@
 </footer>
 
 <script>
-  // ============================================================
-  // HARGA per layanan
-  // ============================================================
+
   const hargaMap = {
     'Fast Cleaning':         30000,
     'Deep Cleaning':         50000,
@@ -319,7 +304,6 @@
     'Repaint / Cat Sepatu': 185000,
   };
 
-  // key = id pendek (fast, deep, premium, unye, repaint)
   const keyToNama = {
     fast:    'Fast Cleaning',
     deep:    'Deep Cleaning',
@@ -330,7 +314,6 @@
 
   let pesananList = [];
 
-  // Toggle tampilkan qty row saat checkbox dicentang
   function toggleQty(key) {
     const cb  = document.querySelector(`#opt-${key} .layanan-cb`);
     const row = document.getElementById(`qty-row-${key}`);
@@ -389,7 +372,6 @@
     if (!hp)     { showError('Nomor WhatsApp wajib diisi.'); return; }
     if (!alamat) { showError('Alamat lengkap wajib diisi.'); return; }
 
-    // Kumpulkan semua layanan yang dicentang
     const keys = ['fast','deep','premium','unye','repaint'];
     const layananDipilih = [];
     keys.forEach(k => {
@@ -415,7 +397,6 @@
       total: totalItem,
     });
 
-    // Reset form layanan
     keys.forEach(k => {
       const cb = document.querySelector(`#opt-${k} .layanan-cb`);
       if (cb) cb.checked = false;

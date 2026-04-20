@@ -1,8 +1,3 @@
-/* ================================================
-   blog.css — Halaman Blog CleanStep
-   ================================================ */
-
-/* ---------- SEARCH ---------- */
 .search-bar { display: flex; gap: 0.8rem; max-width: 500px; margin: 0 auto 3rem; flex-wrap: wrap; }
 .search-input {
   flex: 1; padding: 13px 20px; border-radius: 50px;
@@ -17,7 +12,6 @@
 }
 .search-btn:hover { background: var(--brown-1); }
 
-/* ---------- CATEGORY BUTTONS ---------- */
 .cats { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2.5rem; }
 .cat-btn {
   padding: 7px 18px; border-radius: 50px; border: 1px solid var(--brown-4);
@@ -27,7 +21,6 @@
   background: var(--brown-2); color: var(--white); border-color: var(--brown-2);
 }
 
-/* ---------- BLOG LAYOUT ---------- */
 .blog-layout { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start; }
 .blog-grid { display: grid; gap: 2rem; }
 .blog-card {
@@ -41,26 +34,6 @@
   border-color: var(--brown-4);
 }
 
-/*
-  ============================================================
-  CARA PASANG GAMBAR DI CARD BLOG:
-  Pada setiap .blog-img di HTML, tambahkan style inline:
-    style="background-image: url('image/namafile.jpg')"
-
-  Contoh:
-    <div class="blog-img"
-         style="background-image: url('image/blog-noda.jpg')">
-      <!-- emoji boleh dihapus setelah foto dipasang -->
-    </div>
-
-  Daftar rekomendasi nama file per artikel:
-    Artikel 1 (Tips Noda)       → image/blog-noda.jpg
-    Artikel 2 (Bahan Sepatu)    → image/blog-bahan.jpg
-    Artikel 3 (Sepatu Mesh)     → image/blog-mesh.jpg
-    Artikel 4 (Musim Hujan)     → image/blog-hujan.jpg
-    Artikel 6 (Simpan Sepatu)   → image/blog-simpan.jpg
-  ============================================================
-*/
 .blog-img {
   height: 200px;
   display: flex; align-items: center; justify-content: center;
@@ -89,7 +62,6 @@
 }
 .blog-read:hover { color: var(--brown-2); }
 
-/* ---------- KONTEN ARTIKEL LENGKAP (tersembunyi) ---------- */
 .blog-full {
   display: none;
   max-height: 0;
@@ -117,7 +89,6 @@
   font-weight: 600;
 }
 
-/* Card saat expanded — hilangkan hover lift agar tidak aneh */
 .blog-card.expanded {
   transform: none !important;
   box-shadow: 0 8px 30px rgba(207,138,79,0.15);
@@ -125,7 +96,6 @@
   cursor: default;
 }
 
-/* ---------- SIDEBAR ---------- */
 .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
 .sidebar-card {
   background: var(--white); border-radius: var(--radius);

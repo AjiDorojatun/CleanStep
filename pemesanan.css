@@ -1,13 +1,7 @@
-/* ================================================
-   pemesanan.css — Halaman Pemesanan CleanStep
-   ================================================ */
-
-/* ---------- HERO ---------- */
 .order-hero {
   background: linear-gradient(135deg, var(--brown-3) 0%, var(--brown-2) 100%);
 }
 
-/* ---------- LAYOUT UTAMA ---------- */
 .order-section {
   padding-top: 60px;
   padding-bottom: 80px;
@@ -21,9 +15,6 @@
   margin: 0 auto;
 }
 
-/* ================================================
-   FORM PANEL
-   ================================================ */
 .form-panel {
   background: var(--white);
   border-radius: var(--radius);
@@ -68,9 +59,6 @@
   gap: 1.5rem;
 }
 
-/* ================================================
-   FIELD GROUP
-   ================================================ */
 .field-group {
   display: flex;
   flex-direction: column;
@@ -133,9 +121,6 @@
   line-height: 1.6;
 }
 
-/* ================================================
-   MULTI-SERVICE CHECKBOX CARDS
-   ================================================ */
 .service-options {
   display: flex;
   flex-direction: column;
@@ -190,7 +175,6 @@
   color: var(--white);
 }
 
-/* qty row di dalam card */
 .qty-row {
   display: flex;
   align-items: center;
@@ -206,9 +190,6 @@
   font-weight: 500;
 }
 
-/* ================================================
-   JUMLAH PASANG — QTY
-   ================================================ */
 .qty-wrap {
   display: inline-flex;
   align-items: center;
@@ -245,9 +226,6 @@
 .qty-input::-webkit-inner-spin-button,
 .qty-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
-/* ================================================
-   ANTAR JEMPUT — RADIO PILLS
-   ================================================ */
 .antjemput-options {
   display: flex;
   gap: 0.8rem;
@@ -292,9 +270,6 @@
   letter-spacing: 0.4px;
 }
 
-/* ================================================
-   ERROR MESSAGE
-   ================================================ */
 .error-msg {
   color: #dc3545;
   font-size: 0.87rem;
@@ -307,9 +282,6 @@
 }
 .error-msg:not(:empty) { display: block; }
 
-/* ================================================
-   TOMBOL WA
-   ================================================ */
 .btn-wa {
   display: flex;
   align-items: center;
@@ -341,9 +313,7 @@
   margin-top: -0.6rem;
 }
 
-/* ================================================
-   INFO PANEL (SIDEBAR)
-   ================================================ */
+
 .info-panel {
   display: flex;
   flex-direction: column;
@@ -427,9 +397,6 @@
   flex-shrink: 0;
 }
 
-/* ================================================
-   RESPONSIVE
-   ================================================ */
 @media (max-width: 900px) {
   .order-wrapper { grid-template-columns: 1fr; }
   .info-panel { position: static; }
@@ -441,9 +408,6 @@
   .nav-links, .nav-btn { display: none; }
 }
 
-/* ================================================
-   DAFTAR PESANAN
-   ================================================ */
 .order-list-section {
   max-width: 1100px;
   margin: 0 auto;

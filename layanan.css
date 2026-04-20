@@ -1,7 +1,3 @@
-/* ================================================
-   layanan.css — Halaman Layanan CleanStep
-   ================================================ */
-
 .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 2rem; }
 
 .service-card {
@@ -15,32 +11,10 @@
   border-color: var(--brown-4);
 }
 
-/*
-  ============================================================
-  CARA PASANG GAMBAR DI CARD LAYANAN:
-  Pada setiap .card-img di HTML, tambahkan style inline:
-    style="background-image: url('image/namafile.jpg')"
-
-  Contoh lengkap:
-    <div class="card-img" style="background-image: url('image/fast-cleaning.jpg')">
-      <!-- emoji boleh dihapus jika sudah pakai foto -->
-      👟
-    </div>
-
-  Daftar rekomendasi nama file per card:
-    Card 1 Fast Cleaning     → image/fast-cleaning.jpg
-    Card 2 Deep Cleaning     → image/deep-cleaning.jpg
-    Card 3 Premium Treatment → image/premium.jpg
-    Card 4 Unyellowing       → image/unyellowing.jpg
-    Card 5 Repaint           → image/repaint.jpg
-    Card 6 Antar Jemput      → image/antar-jemput.jpg
-  ============================================================
-*/
 .card-img {
   height: 220px;
   display: flex; align-items: center; justify-content: center;
   font-size: 5rem;
-  /* fallback gradient jika gambar belum dipasang */
   background: linear-gradient(135deg, var(--brown-5), var(--brown-4));
   background-size: cover !important;
   background-position: center !important;
