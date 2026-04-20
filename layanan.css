@@ -68,17 +68,6 @@
 }
 .btn-book:hover { background: var(--brown-1); transform: translateY(-1px); }
 
-/* ---------- PROMO STRIP ---------- */
-.promo-strip {
-  background: linear-gradient(135deg, var(--brown-1), var(--brown-2));
-  padding: 50px 5%; border-radius: var(--radius); margin: 0 5% 80px;
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 1.5rem;
-}
-.promo-text h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); }
-.promo-text p { color: var(--brown-5); margin-top: 0.5rem; }
-
 @media (max-width: 768px) {
   .nav-links, .nav-btn { display: none; }
-  .promo-strip { flex-direction: column; text-align: center; }
 }

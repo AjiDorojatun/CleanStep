@@ -15,7 +15,6 @@
     <li><a href="index.html">Beranda</a></li>
     <li><a href="layanan.html">Layanan</a></li>
     <li><a href="galeri.html">Galeri</a></li>
-    <li><a href="promo.html">Promo</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="pemesanan.html">Pesan</a></li>
   </ul>
@@ -37,81 +36,153 @@
     <button class="cat-btn active" onclick="filterBlog('semua',this)">Semua</button>
     <button class="cat-btn" onclick="filterBlog('tips',this)">Tips</button>
     <button class="cat-btn" onclick="filterBlog('informasi',this)">Informasi</button>
-    <button class="cat-btn" onclick="filterBlog('promo',this)">Promo</button>
   </div>
 
   <div class="blog-layout">
     <div class="blog-grid" id="blog-grid">
 
-      <!-- ============================================================
-           CARA PASANG GAMBAR DI CARD BLOG:
-           Tambah style="background-image: url('image/namafile.jpg')"
-           pada setiap .blog-img. Hapus emoji jika sudah pakai foto.
-           ============================================================ -->
-
-      <!-- Artikel 1 → image/blog-noda.jpg -->
+      <!-- ======== ARTIKEL 1 ======== -->
       <div class="blog-card" data-cat="tips">
-        <div class="blog-img" style="background-image: url('image/blog-noda.jpg')">🧼</div>
+        <div class="service-img-wrap">
+          <img src="image/nodasepatu.png" alt="Noda Sepatu" style="width: 100%;">
+        </div>
         <div class="blog-body">
           <div class="blog-meta"><span class="blog-cat">Tips</span><span class="blog-date">08 Apr 2025</span></div>
           <div class="blog-title">Tips Membasmi Noda Membandel pada Permukaan Sepatu</div>
           <div class="blog-excerpt">Noda membandel di sepatu putih bisa bikin frustrasi. Tapi jangan panik! Berikut cara tepat menanganinya tanpa merusak material sepatu...</div>
-          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+
+          <div class="blog-full">
+            <p>Sepatu putih memang selalu terlihat bersih dan elegan, tapi satu noda kecil saja bisa langsung merusak penampilannya. Sebelum panik dan mengucek sepatu sembarangan, pahami dulu jenis nodanya supaya penanganannya tepat.</p>
+            <h4>1. Noda Lumpur dan Tanah</h4>
+            <p>Jangan langsung digosok saat masih basah! Biarkan lumpur mengering terlebih dahulu, lalu tepuk-tepuk perlahan untuk merontokkan lapisan kering. Setelah itu, gunakan sikat lembut dengan sedikit sabun cair dan air hangat untuk membersihkan sisa noda. Gosok dengan gerakan melingkar ringan agar serat material tidak rusak.</p>
+            <h4>2. Noda Minyak dan Lemak</h4>
+            <p>Segera taburkan bedak tabur atau tepung maizena di atas noda minyak. Biarkan selama 15–30 menit agar minyak terserap, kemudian sikat perlahan. Hindari langsung menggunakan air karena justru akan menyebarkan minyak ke area yang lebih luas. Setelah bedak diangkat, bersihkan dengan kain lembab yang mengandung sedikit deterjen lembut.</p>
+            <h4>3. Noda Tinta dan Spidol</h4>
+            <p>Untuk material kanvas atau sintetis, usapkan sedikit alkohol isopropil (70%) menggunakan cotton bud di area noda. Jangan menggosok terlalu keras. Untuk kulit asli, gunakan produk pembersih kulit khusus karena alkohol bisa mengeringkan dan merusak lapisan permukaannya.</p>
+            <h4>4. Noda Karat dan Bekas Air</h4>
+            <p>Campurkan satu sendok makan baking soda dengan sedikit air perasan lemon hingga membentuk pasta. Oleskan ke area noda dan biarkan 10 menit, lalu bilas dengan kain lembab bersih. Kandungan asam sitrat dari lemon bekerja efektif mengangkat mineral yang membentuk noda karat.</p>
+            <h4>Tips Tambahan</h4>
+            <p>Selalu lakukan uji coba di bagian tersembunyi sepatu sebelum mengaplikasikan bahan apapun ke area yang terlihat. Gunakan kain microfiber yang bersih dan cuci sepatu secara rutin seminggu sekali untuk mencegah penumpukan kotoran. Jika noda terlalu membandel, percayakan ke layanan Deep Cleaning profesional seperti CleanStep untuk hasil terbaik tanpa risiko kerusakan.</p>
+          </div>
+
+          <button class="blog-read" onclick="toggleArtikel(this)">Baca Selengkapnya →</button>
         </div>
       </div>
 
-      <!-- Artikel 2 → image/blog-bahan.jpg -->
+      <!-- ======== ARTIKEL 2 ======== -->
       <div class="blog-card" data-cat="informasi">
-        <div class="blog-img" style="background-image: url('image/blog-bahan.jpg')">👠</div>
+        <div class="service-img-wrap">
+          <img src="image/perawatansepatu.jpeg" alt="Perawatan Sepatu" style="width: 100%;">
+        </div>
         <div class="blog-body">
           <div class="blog-meta"><span class="blog-cat">Informasi</span><span class="blog-date">25 Mar 2025</span></div>
           <div class="blog-title">Bahan Sepatu Ini Butuh Perawatan yang Ekstra!</div>
           <div class="blog-excerpt">Tidak semua sepatu bisa diperlakukan sama. Suede, nubuck, dan kulit eksotis butuh teknik perawatan berbeda agar tetap awet...</div>
-          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+
+          <div class="blog-full">
+            <p>Salah satu kesalahan terbesar pemilik sepatu adalah memperlakukan semua jenis bahan dengan cara yang sama. Padahal, setiap material memiliki karakteristik unik yang membutuhkan pendekatan perawatan berbeda.</p>
+            <h4>Suede — Si Lembut yang Rapuh</h4>
+            <p>Suede terbuat dari sisi dalam kulit hewan yang memiliki tekstur berbulu halus. Material ini sangat sensitif terhadap air dan noda minyak. Jangan pernah mencuci suede dengan air biasa. Gunakan sikat suede khusus untuk membersihkan debu secara rutin, dan semprotkan pelindung suede (suede protector spray) sebelum pertama kali dipakai. Jika terkena air, segera keringkan dengan cara diangin-anginkan, jangan dipanaskan dengan hair dryer.</p>
+            <h4>Nubuck — Mirip Suede tapi Lebih Kuat</h4>
+            <p>Nubuck berasal dari sisi luar kulit yang diamplas halus, sehingga sedikit lebih tahan lama dari suede. Namun tetap perlu perlakuan ekstra hati-hati. Gunakan penghapus nubuck khusus untuk noda ringan, dan sikat searah serat untuk menjaga tekstur berbulunya tetap rapi.</p>
+            <h4>Kulit Asli (Full Grain Leather)</h4>
+            <p>Kulit asli berkualitas tinggi justru semakin indah seiring pemakaian jika dirawat dengan benar. Bersihkan dengan kain lembab secara rutin, lalu aplikasikan leather conditioner setiap 2–3 bulan sekali untuk menjaga kelembaban alami kulit. Simpan dengan shoe tree di dalamnya agar bentuk sepatu tetap terjaga.</p>
+            <h4>Kulit Eksotis (Buaya, Ular, Ostrich)</h4>
+            <p>Material eksotis memiliki harga yang sangat tinggi dan butuh perawatan paling teliti. Hindari paparan sinar matahari langsung yang bisa memudarkan warna dan mengeringkan sisiknya. Gunakan pembersih dan kondisioner khusus kulit eksotis, dan idealnya serahkan pembersihan mendalam ke profesional.</p>
+            <h4>Patent Leather (Kulit Mengkilap)</h4>
+            <p>Permukaan mengkilap pada patent leather sangat mudah tergores. Bersihkan dengan kain microfiber lembut yang sedikit lembab. Untuk mengembalikan kilap, usapkan sedikit petroleum jelly atau produk khusus patent leather, lalu poles dengan kain bersih hingga mengkilap kembali.</p>
+            <p>Jika kamu tidak yakin dengan jenis material sepatumu, konsultasikan ke tim ahli CleanStep sebelum mencoba membersihkan sendiri. Lebih baik bertanya daripada menyesal!</p>
+          </div>
+
+          <button class="blog-read" onclick="toggleArtikel(this)">Baca Selengkapnya →</button>
         </div>
       </div>
 
-      <!-- Artikel 3 → image/blog-mesh.jpg -->
+      <!-- ======== ARTIKEL 3 ======== -->
       <div class="blog-card" data-cat="tips">
-        <div class="blog-img" style="background-image: url('image/blog-mesh.jpg')">⬜</div>
+        <div class="service-img-wrap">
+          <img src="image/sepatumesh.jpg" alt="Sepatu Mesh" style="width: 100%;">
+        </div>
         <div class="blog-body">
           <div class="blog-meta"><span class="blog-cat">Tips</span><span class="blog-date">12 Mar 2025</span></div>
           <div class="blog-title">Sepatu Mesh Putih Susah Dibersihkan? Ini Penyebabnya</div>
           <div class="blog-excerpt">Material mesh memiliki pori-pori kecil yang mudah menangkap debu dan noda. Pelajari cara pembersihan yang tepat untuk material ini...</div>
-          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+
+          <div class="blog-full">
+            <p>Sepatu berbahan mesh atau rajutan kain memang populer karena ringan dan breathable, cocok untuk olahraga maupun aktivitas sehari-hari. Tapi pemilik sepatu mesh tahu betul betapa sulitnya menjaga warna putihnya tetap bersih.</p>
+            <h4>Pori-Pori Mikro yang Menjebak Kotoran</h4>
+            <p>Struktur rajutan mesh membentuk ribuan celah kecil yang sangat efektif menjebak debu, pasir, dan partikel kotoran lainnya. Semakin lama dibiarkan, partikel ini semakin dalam masuk ke serat kain dan semakin sulit dikeluarkan dengan pembersihan biasa.</p>
+            <h4>Mudah Menyerap Zat Pewarna</h4>
+            <p>Bahan mesh yang umumnya berbahan dasar polyester atau nylon sangat mudah menyerap warna dari benda lain — mulai dari jeans baru, karpet, hingga tanah berwarna. Noda transfer warna ini termasuk yang paling sulit dihilangkan dan sering membutuhkan proses unyellowing.</p>
+            <h4>Cara Membersihkan Sepatu Mesh yang Benar</h4>
+            <p><strong>Langkah 1:</strong> Lepas tali sepatu dan insole. Cuci keduanya secara terpisah.</p>
+            <p><strong>Langkah 2:</strong> Ketuk-ketuk sepatu untuk merontokkan kotoran kering yang terperangkap di celah mesh.</p>
+            <p><strong>Langkah 3:</strong> Campurkan satu sendok teh deterjen lembut dengan air hangat.</p>
+            <p><strong>Langkah 4:</strong> Gunakan sikat gigi bekas atau sikat berbulu kecil untuk menyikat permukaan mesh dengan gerakan melingkar lembut. Sikat kecil memungkinkan pembersihan masuk ke sela-sela rajutan.</p>
+            <p><strong>Langkah 5:</strong> Bilas dengan kain lembab bersih, jangan merendam atau mengucek terlalu keras.</p>
+            <p><strong>Langkah 6:</strong> Keringkan di tempat teduh dengan sirkulasi udara baik. Jangan jemur di bawah sinar matahari langsung karena bisa membuat warna menguning.</p>
+            <h4>Kapan Harus ke Profesional?</h4>
+            <p>Jika noda sudah masuk terlalu dalam, warna sudah menguning, atau tekstur mesh sudah mulai rusak setelah dicuci sendiri — itu saatnya menyerahkan ke layanan profesional. CleanStep menggunakan teknik dan cairan pembersih khusus yang aman untuk material mesh tanpa merusak strukturnya.</p>
+          </div>
+
+          <button class="blog-read" onclick="toggleArtikel(this)">Baca Selengkapnya →</button>
         </div>
       </div>
 
-      <!-- Artikel 4 → image/blog-promo.jpg -->
-      <div class="blog-card" data-cat="promo">
-        <div class="blog-img" style="background-image: url('image/blog-promo.jpg')">🎉</div>
-        <div class="blog-body">
-          <div class="blog-meta"><span class="blog-cat">Promo</span><span class="blog-date">01 Mar 2025</span></div>
-          <div class="blog-title">Promo Akhir Bulan! Diskon 25% untuk Semua Layanan</div>
-          <div class="blog-excerpt">Momen yang ditunggu-tunggu! Akhir bulan ini kami hadir dengan promo spesial diskon 25% untuk seluruh layanan. Jangan lewatkan...</div>
-          <a href="promo.html" class="blog-read">Lihat Promo →</a>
-        </div>
-      </div>
-
-      <!-- Artikel 5 → image/blog-hujan.jpg -->
+      <!-- ======== ARTIKEL 4 ======== -->
       <div class="blog-card" data-cat="informasi">
-        <div class="blog-img" style="background-image: url('image/blog-hujan.jpg')">🌧️</div>
+        <div class="service-img-wrap">
+          <img src="image/sepatuhujan.jpg" alt="Sepatu Musim Hujan" style="width: 100%;">
+        </div>
         <div class="blog-body">
           <div class="blog-meta"><span class="blog-cat">Informasi</span><span class="blog-date">20 Feb 2025</span></div>
           <div class="blog-title">Cara Merawat Sepatu di Musim Hujan Agar Tidak Cepat Rusak</div>
           <div class="blog-excerpt">Musim hujan adalah musim paling kejam untuk sepatu. Kelembaban dan lumpur bisa merusak material dan warna jika tidak ditangani dengan benar...</div>
-          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+
+          <div class="blog-full">
+            <p>Musim hujan menghadirkan tantangan tersendiri bagi para pecinta sepatu. Air, lumpur, dan kelembaban tinggi adalah kombinasi mematikan yang bisa merusak sepatu favoritmu dalam waktu singkat jika tidak ditangani dengan tepat.</p>
+            <h4>Bahaya Musim Hujan untuk Sepatu</h4>
+            <p>Air yang meresap ke dalam material sepatu bisa menyebabkan jamur tumbuh dalam waktu 24–48 jam, terutama di bagian dalam yang lembab. Sol berbahan foam bisa mengembang lalu menyusut tidak merata, menyebabkan delaminasi (sol lepas). Kulit asli yang terus-menerus basah bisa retak dan kering permanen.</p>
+            <h4>Langkah Perawatan Saat Musim Hujan</h4>
+            <p><strong>Sebelum keluar:</strong> Semprotkan water repellent spray ke seluruh permukaan sepatu, termasuk area jahitan. Produk ini membentuk lapisan pelindung yang menolak air tanpa mengubah tampilan sepatu. Ulangi setiap 2 minggu.</p>
+            <p><strong>Setelah kehujanan:</strong> Segera lap permukaan sepatu dengan kain kering bersih. Isi bagian dalam dengan koran atau kertas tissue untuk menyerap kelembaban dari dalam. Biarkan mengering di tempat yang memiliki sirkulasi udara baik — jangan langsung masuk lemari.</p>
+            <p><strong>Untuk sepatu kulit:</strong> Setelah kering, aplikasikan conditioner kulit untuk mengembalikan kelembaban alami yang hilang akibat terkena air hujan.</p>
+            <h4>Mencegah Jamur Tumbuh</h4>
+            <p>Letakkan silica gel di dalam sepatu saat disimpan. Ganti silica gel setiap bulan atau setelah sepatu basah. Jika sudah ada bercak jamur putih, segera bersihkan dengan kain yang dibasahi campuran air dan cuka putih (1:1), lalu keringkan sempurna. Jangan biarkan jamur berkembang karena bisa merusak material secara permanen.</p>
+            <p>Ingat, perawatan rutin jauh lebih murah dari biaya perbaikan atau pembelian sepatu baru. Bawa sepatumu ke CleanStep untuk perawatan menyeluruh di awal dan akhir musim hujan!</p>
+          </div>
+
+          <button class="blog-read" onclick="toggleArtikel(this)">Baca Selengkapnya →</button>
         </div>
       </div>
 
-      <!-- Artikel 6 → image/blog-simpan.jpg -->
+      <!-- ======== ARTIKEL 5 ======== -->
       <div class="blog-card" data-cat="tips">
-        <div class="blog-img" style="background-image: url('image/blog-simpan.jpg')">📦</div>
+        <div class="service-img-wrap">
+          <img src="image/menyimpansepatu.jpeg" alt="Penyimpanan Sepatu" style="width: 100%;">
+        </div>
         <div class="blog-body">
           <div class="blog-meta"><span class="blog-cat">Tips</span><span class="blog-date">05 Feb 2025</span></div>
           <div class="blog-title">Cara Menyimpan Sepatu Agar Tidak Berjamur dan Tetap Awet</div>
           <div class="blog-excerpt">Penyimpanan yang salah bisa merusak sepatu kesayanganmu. Ikuti panduan tepat menyimpan sepatu berdasarkan jenis materialnya...</div>
-          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+
+          <div class="blog-full">
+            <p>Banyak orang berpikir merawat sepatu hanya soal membersihkannya. Padahal cara menyimpan sepatu sama pentingnya — bahkan penyimpanan yang salah bisa merusak sepatu mahal dalam hitungan bulan, meski tidak pernah dipakai sekalipun.</p>
+            <h4>Kesalahan Umum Saat Menyimpan Sepatu</h4>
+            <p>Langsung memasukkan sepatu ke dalam kotak setelah dipakai tanpa dibersihkan dan dikeringkan terlebih dahulu adalah kesalahan paling fatal. Kondisi lembab di dalam kotak tertutup adalah surga bagi pertumbuhan jamur. Begitu pula menumpuk sepatu sembarangan yang bisa merusak bentuk dan struktur sol.</p>
+            <h4>Persiapan Sebelum Menyimpan</h4>
+            <p>Selalu bersihkan sepatu dari debu dan kotoran sebelum disimpan. Pastikan sepatu benar-benar kering — kelembaban sekecil apapun cukup untuk memicu pertumbuhan jamur. Untuk sepatu kulit, aplikasikan kondisioner terlebih dahulu. Isi bagian dalam sepatu dengan shoe tree berbahan kayu cedar untuk menjaga bentuk dan menyerap bau.</p>
+            <h4>Tips Penyimpanan Berdasarkan Material</h4>
+            <p><strong>Sepatu Kulit:</strong> Simpan dalam kantong kain (dust bag) yang breathable, bukan plastik. Kayu cedar di dalam sepatu membantu menyerap kelembaban dan bau. Hindari tumpukan karena bisa merusak bentuk.</p>
+            <p><strong>Sepatu Suede & Nubuck:</strong> Isi dengan kertas tissue acid-free untuk menjaga bentuk. Simpan jauh dari sumber cahaya langsung yang bisa memudarkan warna.</p>
+            <p><strong>Sneakers:</strong> Gunakan rak sepatu terbuka supaya udara bisa mengalir bebas. Jika dalam kotak, pastikan ada sirkulasi udara.</p>
+            <p><strong>Sepatu dengan Sol Foam:</strong> Hindari menyimpan di tempat yang terlalu panas seperti dalam mobil, karena foam bisa mengembang dan berubah bentuk permanen.</p>
+            <h4>Lingkungan Penyimpanan yang Ideal</h4>
+            <p>Tempat terbaik menyimpan sepatu adalah area yang sejuk, kering, dan memiliki sirkulasi udara yang baik. Hindari basement yang lembab atau area dekat kamar mandi. Letakkan silica gel di lemari atau rak sepatu dan ganti setiap 1–2 bulan. Suhu ideal penyimpanan adalah 15–25°C dengan kelembaban di bawah 50%.</p>
+            <p>Butuh bantuan membersihkan dan menyiapkan sepatu koleksimu untuk disimpan dengan benar? Tim CleanStep siap membantu dengan layanan Premium Treatment yang termasuk kondisioning dan perlindungan material!</p>
+          </div>
+
+          <button class="blog-read" onclick="toggleArtikel(this)">Baca Selengkapnya →</button>
         </div>
       </div>
 
@@ -131,7 +202,7 @@
           <span class="tag">Cuci Sepatu</span><span class="tag">Tips Merawat</span>
           <span class="tag">Suede</span><span class="tag">Sneakers</span>
           <span class="tag">Sepatu Kulit</span><span class="tag">Noda</span>
-          <span class="tag">Unyellowing</span><span class="tag">Repaint</span><span class="tag">Promo</span>
+          <span class="tag">Unyellowing</span><span class="tag">Repaint</span>
         </div>
       </div>
       <div class="sidebar-card" style="background:var(--brown-3);">
@@ -147,12 +218,45 @@
   <div class="footer-logo">Clean<span>Step</span></div>
   <div class="footer-nav">
     <a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="galeri.html">Galeri</a>
-    <a href="promo.html">Promo</a><a href="blog.html">Blog</a><a href="pemesanan.html">Pesan</a>
+    <a href="blog.html">Blog</a><a href="pemesanan.html">Pesan</a>
   </div>
   <div class="footer-copy">© 2025 CleanStep. Semua hak cipta dilindungi.</div>
 </footer>
 
 <script>
+function toggleArtikel(btn) {
+  const card    = btn.closest('.blog-card');
+  const full    = card.querySelector('.blog-full');
+  const excerpt = card.querySelector('.blog-excerpt');
+  const isOpen  = card.classList.contains('expanded');
+
+  if (isOpen) {
+    full.style.maxHeight = full.scrollHeight + 'px';
+    requestAnimationFrame(() => {
+      full.style.maxHeight = '0';
+      full.style.opacity   = '0';
+    });
+    setTimeout(() => { full.style.display = 'none'; }, 400);
+    excerpt.style.display = '';
+    btn.textContent = 'Baca Selengkapnya →';
+    card.classList.remove('expanded');
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 420);
+  } else {
+    excerpt.style.display = 'none';
+    full.style.display    = 'block';
+    full.style.maxHeight  = '0';
+    full.style.opacity    = '0';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        full.style.maxHeight = full.scrollHeight + 'px';
+        full.style.opacity   = '1';
+      });
+    });
+    btn.textContent = '← Sembunyikan';
+    card.classList.add('expanded');
+  }
+}
+
 function filterBlog(cat, btn) {
   document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -160,6 +264,7 @@ function filterBlog(cat, btn) {
     card.style.display = (cat === 'semua' || card.dataset.cat === cat) ? '' : 'none';
   });
 }
+
 function searchBlog() {
   const q = document.getElementById('search-blog').value.toLowerCase();
   document.querySelectorAll('.blog-card').forEach(card => {

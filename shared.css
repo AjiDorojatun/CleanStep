@@ -59,8 +59,25 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(48,30,20,0.1); }
 .nav-btn:hover { background: var(--brown-1); transform: translateY(-2px); }
 
 /* ---------- PAGE HERO (halaman dalam) ---------- */
+@keyframes heroShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .page-hero {
-  background: var(--brown-3);
+  background: linear-gradient(
+    90deg,
+    #CF8A4F,
+    #93502A,
+    #301E14,
+    #1a0f0a,
+    #301E14,
+    #93502A,
+    #CF8A4F
+  );
+  background-size: 300% 100%;
+  animation: heroShift 7s ease-in-out infinite;
   padding: 140px 5% 80px; text-align: center;
 }
 .page-tag {

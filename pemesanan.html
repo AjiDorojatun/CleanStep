@@ -16,7 +16,6 @@
     <li><a href="index.html">Beranda</a></li>
     <li><a href="layanan.html">Layanan</a></li>
     <li><a href="galeri.html">Galeri</a></li>
-    <li><a href="promo.html">Promo</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="pemesanan.html">Pesan</a></li>
   </ul>
@@ -24,7 +23,7 @@
 </nav>
 
 <div class="page-hero order-hero">
-  <span class="page-tag">📦 Form Pemesanan</span>
+  <span class="page-tag">Form Pemesanan</span>
   <h1 class="page-title">Pesan Layanan Cuci Sepatu</h1>
   <p class="page-sub">Isi form di bawah, pesananmu langsung dikirim ke WhatsApp kami. Cepat, mudah, dan langsung diproses!</p>
 </div>
@@ -35,7 +34,6 @@
     <!-- FORM PANEL -->
     <div class="form-panel">
       <div class="form-header">
-        <div class="form-header-icon">🧼</div>
         <div>
           <h2 class="form-title">Detail Pesanan</h2>
           <p class="form-subtitle">Lengkapi semua informasi di bawah ini</p>
@@ -71,70 +69,132 @@
           </div>
         </div>
 
-        <!-- Jenis Layanan -->
+        <!-- Jenis Layanan + Qty (multi-pilih) -->
         <div class="field-group">
-          <label class="field-label">Jenis Layanan <span class="required">*</span></label>
+          <label class="field-label">Pilih Layanan & Jumlah <span class="required">*</span></label>
+          <p style="font-size:0.82rem;color:var(--brown-2);margin-bottom:0.8rem;">Centang layanan yang diinginkan dan atur jumlah pasang masing-masing.</p>
           <div class="service-options" id="service-options">
-            <label class="service-opt">
-              <input type="radio" name="layanan" value="Fast Cleaning (Rp 30.000)">
-              <div class="service-opt-body">
-                <div class="service-opt-icon">⚡</div>
-                <div class="service-opt-info">
-                  <div class="service-opt-name">Fast Cleaning</div>
-                  <div class="service-opt-price">Rp 30.000 / pasang</div>
-                </div>
-              </div>
-            </label>
-            <label class="service-opt">
-              <input type="radio" name="layanan" value="Deep Cleaning (Rp 50.000)">
-              <div class="service-opt-body">
-                <div class="service-opt-icon">✨</div>
-                <div class="service-opt-info">
-                  <div class="service-opt-name">Deep Cleaning</div>
-                  <div class="service-opt-price">Rp 50.000 / pasang</div>
-                </div>
-              </div>
-            </label>
-            <label class="service-opt">
-              <input type="radio" name="layanan" value="Premium Treatment (Rp 90.000)">
-              <div class="service-opt-body">
-                <div class="service-opt-icon">💎</div>
-                <div class="service-opt-info">
-                  <div class="service-opt-name">Premium Treatment</div>
-                  <div class="service-opt-price">Rp 90.000 / pasang</div>
-                </div>
-              </div>
-            </label>
-            <label class="service-opt">
-              <input type="radio" name="layanan" value="Unyellowing (Rp 100.000)">
-              <div class="service-opt-body">
-                <div class="service-opt-icon">☀️</div>
-                <div class="service-opt-info">
-                  <div class="service-opt-name">Unyellowing</div>
-                  <div class="service-opt-price">Rp 100.000 / pasang</div>
-                </div>
-              </div>
-            </label>
-            <label class="service-opt">
-              <input type="radio" name="layanan" value="Repaint / Cat Sepatu (Rp 185.000)">
-              <div class="service-opt-body">
-                <div class="service-opt-icon">🎨</div>
-                <div class="service-opt-info">
-                  <div class="service-opt-name">Repaint / Cat Sepatu</div>
-                  <div class="service-opt-price">Rp 185.000 / pasang</div>
-                </div>
-              </div>
-            </label>
-          </div>
-        </div>
 
-        <!-- Jumlah Pasang -->
-        <div class="field-group">
-          <label class="field-label" for="jumlah">Jumlah Pasang <span class="required">*</span></label>
-          <div class="qty-wrap">
-            <button class="qty-btn" type="button" onclick="changeQty(-1)">−</button>
-            <input class="qty-input" type="number" id="jumlah" value="1" min="1" max="20" readonly>
-            <button class="qty-btn" type="button" onclick="changeQty(1)">+</button>
+            <!-- Fast Cleaning -->
+            <div class="service-opt-multi" id="opt-fast">
+              <label class="service-opt-check-label">
+                <input type="checkbox" class="layanan-cb" data-nama="Fast Cleaning" data-harga="30000" onchange="toggleQty('fast')">
+                <div class="service-opt-body">
+                  <div class="service-opt-icon">⚡</div>
+                  <div class="service-opt-info">
+                    <div class="service-opt-name">Fast Cleaning</div>
+                    <div class="service-opt-price">Rp 30.000 / pasang</div>
+                  </div>
+                  <span class="check-indicator">✓</span>
+                </div>
+              </label>
+              <div class="qty-row" id="qty-row-fast" style="display:none;">
+                <span class="qty-label">Jumlah pasang:</span>
+                <div class="qty-wrap">
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('fast',-1)">−</button>
+                  <input class="qty-input" type="number" id="qty-fast" value="1" min="1" max="20" readonly>
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('fast',1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deep Cleaning -->
+            <div class="service-opt-multi" id="opt-deep">
+              <label class="service-opt-check-label">
+                <input type="checkbox" class="layanan-cb" data-nama="Deep Cleaning" data-harga="50000" onchange="toggleQty('deep')">
+                <div class="service-opt-body">
+                  <div class="service-opt-icon">✨</div>
+                  <div class="service-opt-info">
+                    <div class="service-opt-name">Deep Cleaning</div>
+                    <div class="service-opt-price">Rp 50.000 / pasang</div>
+                  </div>
+                  <span class="check-indicator">✓</span>
+                </div>
+              </label>
+              <div class="qty-row" id="qty-row-deep" style="display:none;">
+                <span class="qty-label">Jumlah pasang:</span>
+                <div class="qty-wrap">
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('deep',-1)">−</button>
+                  <input class="qty-input" type="number" id="qty-deep" value="1" min="1" max="20" readonly>
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('deep',1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Premium Treatment -->
+            <div class="service-opt-multi" id="opt-premium">
+              <label class="service-opt-check-label">
+                <input type="checkbox" class="layanan-cb" data-nama="Premium Treatment" data-harga="90000" onchange="toggleQty('premium')">
+                <div class="service-opt-body">
+                  <div class="service-opt-icon">💎</div>
+                  <div class="service-opt-info">
+                    <div class="service-opt-name">Premium Treatment</div>
+                    <div class="service-opt-price">Rp 90.000 / pasang</div>
+                  </div>
+                  <span class="check-indicator">✓</span>
+                </div>
+              </label>
+              <div class="qty-row" id="qty-row-premium" style="display:none;">
+                <span class="qty-label">Jumlah pasang:</span>
+                <div class="qty-wrap">
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('premium',-1)">−</button>
+                  <input class="qty-input" type="number" id="qty-premium" value="1" min="1" max="20" readonly>
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('premium',1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unyellowing -->
+            <div class="service-opt-multi" id="opt-unye">
+              <label class="service-opt-check-label">
+                <input type="checkbox" class="layanan-cb" data-nama="Unyellowing" data-harga="100000" onchange="toggleQty('unye')">
+                <div class="service-opt-body">
+                  <div class="service-opt-icon">☀️</div>
+                  <div class="service-opt-info">
+                    <div class="service-opt-name">Unyellowing</div>
+                    <div class="service-opt-price">Rp 100.000 / pasang</div>
+                  </div>
+                  <span class="check-indicator">✓</span>
+                </div>
+              </label>
+              <div class="qty-row" id="qty-row-unye" style="display:none;">
+                <span class="qty-label">Jumlah pasang:</span>
+                <div class="qty-wrap">
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('unye',-1)">−</button>
+                  <input class="qty-input" type="number" id="qty-unye" value="1" min="1" max="20" readonly>
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('unye',1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Repaint -->
+            <div class="service-opt-multi" id="opt-repaint">
+              <label class="service-opt-check-label">
+                <input type="checkbox" class="layanan-cb" data-nama="Repaint / Cat Sepatu" data-harga="185000" onchange="toggleQty('repaint')">
+                <div class="service-opt-body">
+                  <div class="service-opt-icon">🎨</div>
+                  <div class="service-opt-info">
+                    <div class="service-opt-name">Repaint / Cat Sepatu</div>
+                    <div class="service-opt-price">Rp 185.000 / pasang</div>
+                  </div>
+                  <span class="check-indicator">✓</span>
+                </div>
+              </label>
+              <div class="qty-row" id="qty-row-repaint" style="display:none;">
+                <span class="qty-label">Jumlah pasang:</span>
+                <div class="qty-wrap">
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('repaint',-1)">−</button>
+                  <input class="qty-input" type="number" id="qty-repaint" value="1" min="1" max="20" readonly>
+                  <button class="qty-btn" type="button" onclick="changeQtyMulti('repaint',1)">+</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Ringkasan estimasi harga -->
+          <div id="harga-preview" style="display:none; margin-top:1rem; padding:12px 16px; background:var(--brown-5); border-radius:var(--radius-sm); font-size:0.88rem; color:var(--brown-3);">
+            <strong>Estimasi Total:</strong> <span id="harga-preview-total" style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--brown-1);"></span>
           </div>
         </div>
 
@@ -160,15 +220,6 @@
           </div>
         </div>
 
-        <!-- Kode Voucher (opsional) -->
-        <div class="field-group">
-          <label class="field-label" for="voucher">Kode Voucher <span class="optional">(opsional)</span></label>
-          <div class="input-wrap">
-            <span class="input-icon">🎟️</span>
-            <input class="field-input" type="text" id="voucher" placeholder="Contoh: NEWCS30" style="text-transform:uppercase;">
-          </div>
-        </div>
-
         <!-- Catatan -->
         <div class="field-group">
           <label class="field-label" for="catatan">Catatan Tambahan <span class="optional">(opsional)</span></label>
@@ -185,7 +236,7 @@
         <button class="btn-wa" type="button" onclick="tambahPesanan()" style="background:var(--brown-2);">
           ➕ Tambah ke Daftar Pesanan
         </button>
-        <p class="wa-note">Tambahkan pesanan ke daftar, lalu kirim semuanya sekaligus ke WhatsApp kami.</p>
+        <p class="wa-note">Kamu bisa menambahkan pesanan untuk orang lain juga. Setelah semua siap, klik "Kirim ke WhatsApp".</p>
 
       </div>
     </div>
@@ -211,13 +262,6 @@
           <li><span>Sabtu</span><span>08.00 – 17.00</span></li>
           <li><span>Minggu</span><span>Tutup</span></li>
         </ul>
-      </div>
-
-      <div class="info-card">
-        <div class="info-card-title">🎉 Promo Aktif</div>
-        <div class="promo-chip">NEWCS30 — Diskon 30% Member Baru</div>
-        <div class="promo-chip">BUNDLE20 — Diskon 20% Paket Bundling</div>
-        <a href="promo.html" class="info-link">Lihat semua promo →</a>
       </div>
 
       <div class="info-card info-card--steps">
@@ -258,68 +302,141 @@
   <div class="footer-logo">Clean<span>Step</span></div>
   <div class="footer-nav">
     <a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="galeri.html">Galeri</a>
-    <a href="promo.html">Promo</a><a href="blog.html">Blog</a><a href="pemesanan.html">Pesan</a>
+    <a href="blog.html">Blog</a><a href="pemesanan.html">Pesan</a>
   </div>
   <div class="footer-copy">© 2025 CleanStep. Semua hak cipta dilindungi.</div>
 </footer>
 
 <script>
-  // Price map
+  // ============================================================
+  // HARGA per layanan
+  // ============================================================
   const hargaMap = {
-    'Fast Cleaning (Rp 30.000)': 30000,
-    'Deep Cleaning (Rp 50.000)': 50000,
-    'Premium Treatment (Rp 90.000)': 90000,
-    'Unyellowing (Rp 100.000)': 100000,
-    'Repaint / Cat Sepatu (Rp 185.000)': 185000,
+    'Fast Cleaning':         30000,
+    'Deep Cleaning':         50000,
+    'Premium Treatment':     90000,
+    'Unyellowing':          100000,
+    'Repaint / Cat Sepatu': 185000,
+  };
+
+  // key = id pendek (fast, deep, premium, unye, repaint)
+  const keyToNama = {
+    fast:    'Fast Cleaning',
+    deep:    'Deep Cleaning',
+    premium: 'Premium Treatment',
+    unye:    'Unyellowing',
+    repaint: 'Repaint / Cat Sepatu',
   };
 
   let pesananList = [];
 
-  function changeQty(dir) {
-    const el = document.getElementById('jumlah');
-    let val = parseInt(el.value) + dir;
-    if (val < 1) val = 1;
-    if (val > 20) val = 20;
-    el.value = val;
+  // Toggle tampilkan qty row saat checkbox dicentang
+  function toggleQty(key) {
+    const cb  = document.querySelector(`#opt-${key} .layanan-cb`);
+    const row = document.getElementById(`qty-row-${key}`);
+    const opt = document.getElementById(`opt-${key}`);
+    row.style.display = cb.checked ? 'flex' : 'none';
+    opt.classList.toggle('active', cb.checked);
+    updateHargaPreview();
   }
 
-  function formatRupiah(n) {
+  function changeQtyMulti(key, dir) {
+    const el = document.getElementById(`qty-${key}`);
+    let v = parseInt(el.value) + dir;
+    if (v < 1) v = 1;
+    if (v > 20) v = 20;
+    el.value = v;
+    updateHargaPreview();
+  }
+
+  function updateHargaPreview() {
+    const keys = ['fast','deep','premium','unye','repaint'];
+    let total = 0;
+    let ada = false;
+    keys.forEach(k => {
+      const cb = document.querySelector(`#opt-${k} .layanan-cb`);
+      if (cb && cb.checked) {
+        const qty  = parseInt(document.getElementById(`qty-${k}`).value) || 1;
+        const nama = keyToNama[k];
+        total += (hargaMap[nama] || 0) * qty;
+        ada = true;
+      }
+    });
+    const preview = document.getElementById('harga-preview');
+    if (ada) {
+      document.getElementById('harga-preview-total').textContent = fmt(total);
+      preview.style.display = '';
+    } else {
+      preview.style.display = 'none';
+    }
+  }
+
+  function fmt(n) {
     return 'Rp ' + n.toLocaleString('id-ID');
   }
 
   function tambahPesanan() {
-    const nama     = document.getElementById('nama').value.trim();
-    const hp       = document.getElementById('hp').value.trim();
-    const alamat   = document.getElementById('alamat').value.trim();
-    const jumlah   = parseInt(document.getElementById('jumlah').value);
-    const voucher  = document.getElementById('voucher').value.trim();
-    const catatan  = document.getElementById('catatan').value.trim();
-
-    const layananEl   = document.querySelector('input[name="layanan"]:checked');
+    const nama    = document.getElementById('nama').value.trim();
+    const hp      = document.getElementById('hp').value.trim();
+    const alamat  = document.getElementById('alamat').value.trim();
+    const catatan = document.getElementById('catatan').value.trim();
     const antjemputEl = document.querySelector('input[name="antjemput"]:checked');
+    const antjemput   = antjemputEl ? antjemputEl.value : 'Tidak';
 
-    const errEl = document.getElementById('error-msg');
-    errEl.textContent = '';
+    document.getElementById('error-msg').textContent = '';
 
-    if (!nama)      { showError('Nama lengkap wajib diisi.'); return; }
-    if (!hp)        { showError('Nomor WhatsApp wajib diisi.'); return; }
-    if (!alamat)    { showError('Alamat lengkap wajib diisi.'); return; }
-    if (!layananEl) { showError('Silakan pilih jenis layanan terlebih dahulu.'); return; }
+    if (!nama)   { showError('Nama lengkap wajib diisi.'); return; }
+    if (!hp)     { showError('Nomor WhatsApp wajib diisi.'); return; }
+    if (!alamat) { showError('Alamat lengkap wajib diisi.'); return; }
 
-    const layanan   = layananEl.value;
-    const antjemput = antjemputEl ? antjemputEl.value : 'Tidak';
-    const harga     = hargaMap[layanan] || 0;
-    const subtotal  = harga * jumlah;
+    // Kumpulkan semua layanan yang dicentang
+    const keys = ['fast','deep','premium','unye','repaint'];
+    const layananDipilih = [];
+    keys.forEach(k => {
+      const cb = document.querySelector(`#opt-${k} .layanan-cb`);
+      if (cb && cb.checked) {
+        const qty  = parseInt(document.getElementById(`qty-${k}`).value) || 1;
+        const nama = keyToNama[k];
+        const harga = hargaMap[nama] || 0;
+        layananDipilih.push({ nama, qty, harga, subtotal: harga * qty });
+      }
+    });
 
-    pesananList.push({ nama, hp, alamat, layanan, jumlah, antjemput, voucher, catatan, harga, subtotal });
+    if (layananDipilih.length === 0) {
+      showError('Pilih minimal satu layanan terlebih dahulu.');
+      return;
+    }
+
+    const totalItem = layananDipilih.reduce((sum, l) => sum + l.subtotal, 0);
+
+    pesananList.push({
+      nama, hp, alamat, antjemput, catatan,
+      layanan: layananDipilih,
+      total: totalItem,
+    });
+
+    // Reset form layanan
+    keys.forEach(k => {
+      const cb = document.querySelector(`#opt-${k} .layanan-cb`);
+      if (cb) cb.checked = false;
+      const row = document.getElementById(`qty-row-${k}`);
+      if (row) row.style.display = 'none';
+      const el = document.getElementById(`qty-${k}`);
+      if (el) el.value = 1;
+      const opt = document.getElementById(`opt-${k}`);
+      if (opt) opt.classList.remove('active');
+    });
+    document.getElementById('harga-preview').style.display = 'none';
+    document.getElementById('catatan').value = '';
+    document.getElementById('error-msg').textContent = '';
+
     renderDaftarPesanan();
-    // Scroll ke daftar
     document.getElementById('order-list-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function renderDaftarPesanan() {
-    const list = document.getElementById('order-list');
-    const empty = document.getElementById('order-empty');
+    const list     = document.getElementById('order-list');
+    const empty    = document.getElementById('order-empty');
     const totalRow = document.getElementById('order-total-row');
     const btnWaAll = document.getElementById('btn-wa-all');
 
@@ -335,29 +452,36 @@
     empty.style.display = 'none';
     list.innerHTML = '';
 
-    let total = 0;
+    let grandTotal = 0;
+
     pesananList.forEach((p, i) => {
-      total += p.subtotal;
+      grandTotal += p.total;
+
+      const layananRows = p.layanan.map(l =>
+        `<div class="order-item-row">• ${l.nama}: <span>${l.qty} pasang × ${fmt(l.harga)} = ${fmt(l.subtotal)}</span></div>`
+      ).join('');
+
       const div = document.createElement('div');
       div.className = 'order-item';
       div.innerHTML = `
         <div class="order-item-header">
-          <div><span class="order-item-name">${p.nama}</span> <span class="order-item-hp">(${p.hp})</span></div>
+          <div>
+            <span class="order-item-name">${p.nama}</span>
+            <span class="order-item-hp">(${p.hp})</span>
+          </div>
         </div>
         <div class="order-item-row">Alamat: <span>${p.alamat}</span></div>
-        <div class="order-item-row">Layanan: <span>${p.layanan}</span></div>
         <div class="order-item-row">Antar Jemput: <span>${p.antjemput}</span></div>
-        <div class="order-item-row">Qty: <span>${p.jumlah} pasang</span></div>
-        <div class="order-item-row">Harga: <span>${formatRupiah(p.harga)}</span></div>
-        ${p.voucher ? `<div class="order-item-row">Voucher: <span>${p.voucher.toUpperCase()}</span></div>` : ''}
-        <div class="order-item-subtotal">Subtotal: <strong>${formatRupiah(p.subtotal)}</strong></div>
-        ${p.catatan ? `<div class="order-item-catatan">Pesan: ${p.catatan}</div>` : ''}
+        <div style="margin:6px 0 4px;font-size:0.84rem;font-weight:600;color:var(--brown-3);">Layanan:</div>
+        ${layananRows}
+        <div class="order-item-subtotal" style="margin-top:8px;">Total Pesanan Ini: <strong style="color:var(--brown-1);font-size:1.05rem;">${fmt(p.total)}</strong></div>
+        ${p.catatan ? `<div class="order-item-catatan">📝 ${p.catatan}</div>` : ''}
         <button class="btn-hapus" onclick="hapusPesanan(${i})">Hapus</button>
       `;
       list.appendChild(div);
     });
 
-    document.getElementById('order-total-amount').textContent = formatRupiah(total);
+    document.getElementById('order-total-amount').textContent = fmt(grandTotal);
     totalRow.style.display = 'flex';
     btnWaAll.disabled = false;
   }
@@ -369,27 +493,29 @@
 
   function kirimSemuaWA() {
     if (pesananList.length === 0) return;
+
     const baris = ['Halo CleanStep! Berikut daftar pesanan kami:', ''];
-    let total = 0;
+    let grandTotal = 0;
 
     pesananList.forEach((p, i) => {
-      total += p.subtotal;
+      grandTotal += p.total;
       baris.push(`*PESANAN ${i + 1}*`);
       baris.push('----------------------------');
       baris.push('Nama         : ' + p.nama);
       baris.push('No. HP       : ' + p.hp);
       baris.push('Alamat       : ' + p.alamat);
-      baris.push('Layanan      : ' + p.layanan);
-      baris.push('Jumlah       : ' + p.jumlah + ' pasang');
       baris.push('Antar Jemput : ' + p.antjemput);
-      if (p.voucher) baris.push('Voucher      : ' + p.voucher.toUpperCase());
+      baris.push('Layanan:');
+      p.layanan.forEach(l => {
+        baris.push(`  • ${l.nama}: ${l.qty} pasang × ${fmt(l.harga)} = ${fmt(l.subtotal)}`);
+      });
       if (p.catatan) baris.push('Catatan      : ' + p.catatan);
-      baris.push('Subtotal     : ' + formatRupiah(p.subtotal));
+      baris.push('Total        : ' + fmt(p.total));
       baris.push('');
     });
 
     baris.push('============================');
-    baris.push('*TOTAL: ' + formatRupiah(total) + '*');
+    baris.push('*TOTAL KESELURUHAN: ' + fmt(grandTotal) + '*');
     baris.push('============================');
     baris.push('Mohon konfirmasi pesanan kami. Terima kasih!');
 

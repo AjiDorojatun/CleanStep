@@ -20,7 +20,6 @@
     <li><a href="index.html">Beranda</a></li>
     <li><a href="layanan.html">Layanan</a></li>
     <li><a href="galeri.html">Galeri</a></li>
-    <li><a href="promo.html">Promo</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="pemesanan.html">Pesan</a></li>
   </ul>
@@ -39,7 +38,7 @@
       <div class="slide-bg" id="slide-bg-0"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
-        <span class="slide-badge">🧼 Premium Since 2022</span>
+        <span class="slide-badge"> Premium Since 2022</span>
         <h1 class="slide-title">Cuci Sepatu Bersih, Tampil Percaya Diri</h1>
         <p class="slide-desc">Percayakan sepatu kesayanganmu kepada tim profesional kami. Bersih, wangi, dan terawat seperti baru.</p>
         <div class="hero-btns">
@@ -55,7 +54,7 @@
       <div class="slide-bg" id="slide-bg-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
-        <span class="slide-badge">🚀 Gratis Antar Jemput</span>
+        <span class="slide-badge">Gratis Antar Jemput</span>
         <h1 class="slide-title">Jemput di Pintumu, Antar Kembali Bersih</h1>
         <p class="slide-desc">Layanan antar jemput gratis dalam radius 5 km. Santai di rumah, kami yang urus semuanya.</p>
         <div class="hero-btns">
@@ -71,12 +70,12 @@
       <div class="slide-bg" id="slide-bg-2"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
-        <span class="slide-badge">✨ Garansi Kepuasan</span>
+        <span class="slide-badge">Garansi Kepuasan</span>
         <h1 class="slide-title">Tidak Puas? Kami Cuci Ulang Gratis!</h1>
         <p class="slide-desc">Kami berkomitmen memberikan hasil terbaik. Jika kurang memuaskan, kami tangani kembali tanpa biaya tambahan.</p>
         <div class="hero-btns">
           <a href="layanan.html" class="btn-primary">Cek Layanan</a>
-          <a href="promo.html" class="btn-outline">Lihat Promo</a>
+          <a href="galeri.html" class="btn-outline">Lihat Galeri</a>
         </div>
       </div>
     </div>
@@ -92,10 +91,7 @@
     <button class="dot" onclick="goSlide(2)"></button>
   </div>
 
-  <div class="upload-hint">
-    <label class="upload-label" for="hero-img-input">📷 Ganti Gambar Slide</label>
-    <input type="file" id="hero-img-input" accept="image/*" onchange="changeHeroImg(this)">
-  </div>
+
 </section>
 
 <!-- STATS STRIP -->
@@ -229,7 +225,6 @@
         <li><a href="index.html">Beranda</a></li>
         <li><a href="layanan.html">Layanan</a></li>
         <li><a href="galeri.html">Galeri</a></li>
-        <li><a href="promo.html">Promo</a></li>
         <li><a href="blog.html">Blog</a></li>
       </ul>
     </div>
@@ -247,8 +242,8 @@
       <div class="footer-heading">Kontak</div>
       <ul class="footer-links">
         <li><a href="#">📍 Jl. Ahmad Yani No.12, Sidoarjo</a></li>
-        <li><a href="#">📞 0812-3456-7890</a></li>
-        <li><a href="#">✉️ hello@cleanstep.id</a></li>
+        <li><a href="#">📞 085785982461</a></li>
+        <li><a href="#">✉️ cleanstepid@gmail.com</a></li>
         <li><a href="#">⏰ Senin – Sabtu 08.00–20.00</a></li>
       </ul>
     </div>
@@ -274,20 +269,7 @@
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
   });
 
-  // Upload gambar ke slide aktif
-  function changeHeroImg(input) {
-    if (!input.files || !input.files[0]) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const bg = document.getElementById('slide-bg-' + current);
-      if (bg) {
-        bg.style.backgroundImage = `url(${e.target.result})`;
-        bg.style.backgroundSize = 'cover';
-        bg.style.backgroundPosition = 'center';
-      }
-    };
-    reader.readAsDataURL(input.files[0]);
-  }
+
 </script>
 </body>
 </html>
