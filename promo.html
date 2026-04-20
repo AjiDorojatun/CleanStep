@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promo - CleanStep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="promo.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Clean<span>Step</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="layanan.html">Layanan</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+    <li><a href="promo.html">Promo</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="pemesanan.html">Pesan</a></li>
+  </ul>
+  <a href="pemesanan.html" class="nav-btn">Pesan Sekarang</a>
+</nav>
+
+<div class="page-hero">
+  <span class="page-tag">🎉 Promo Spesial</span>
+  <h1 class="page-title">Hemat Lebih Banyak!</h1>
+  <p class="page-sub">Dapatkan penawaran eksklusif dan diskon menarik untuk semua layanan perawatan sepatu terbaik kami.</p>
+</div>
+
+<section class="section">
+  <div class="countdown-wrap">
+    <div class="countdown-label">⏳ Promo berakhir dalam:</div>
+    <div class="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-d">07</div><div class="cd-lbl">HARI</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-h">12</div><div class="cd-lbl">JAM</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-m">30</div><div class="cd-lbl">MENIT</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">DETIK</div></div>
+    </div>
+  </div>
+
+  <div class="promo-grid">
+
+    <!-- ============================================================
+         CARA PASANG GAMBAR DI CARD PROMO:
+         Tambah style="background-image: url('image/namafile.jpg')"
+         pada .promo-card-top. Gambar akan jadi background bagian atas card.
+         ============================================================ -->
+
+    <!-- Card 1: New Member → image/promo-newmember.jpg -->
+    <div class="promo-card">
+      <div class="promo-card-top" style="background-image: url('image/promo-newmember.jpg')">
+        <span class="promo-badge">30% OFF</span>
+        <div class="promo-icon">👟</div>
+        <div class="promo-title">Promo New Member</div>
+      </div>
+      <div class="promo-body">
+        <div class="promo-desc">Diskon 30% untuk pelanggan baru! Berlaku untuk semua layanan Fast Cleaning dan Deep Cleaning pada kunjungan pertama.</div>
+        <div class="promo-price-row">
+          <span class="price-old">Rp 50.000</span>
+          <span class="price-new">Rp 35.000</span>
+        </div>
+        <div class="promo-validity">📅 Berlaku hingga 30 April 2025 · Kode: <strong>NEWCS30</strong></div>
+        <a href="pemesanan.html" class="btn-promo">Klaim Promo</a>
+      </div>
+    </div>
+
+    <!-- Card 2: Bundling → image/promo-bundling.jpg -->
+    <div class="promo-card">
+      <div class="promo-card-top" style="background-image: url('image/promo-bundling.jpg')">
+        <span class="promo-badge">BUNDLING</span>
+        <div class="promo-icon">✨</div>
+        <div class="promo-title">Paket Hemat Lengkap</div>
+      </div>
+      <div class="promo-body">
+        <div class="promo-desc">Deep Cleaning + Unyellowing + Repaint dalam satu paket hemat. Cocok untuk restorasi total sepatu kesayanganmu.</div>
+        <div class="promo-price-row">
+          <span class="price-old">Rp 335.000</span>
+          <span class="price-new">Rp 270.000</span>
+        </div>
+        <div class="promo-validity">📅 Berlaku hingga 15 Mei 2025 · Kode: <strong>BUNDLE20</strong></div>
+        <a href="pemesanan.html" class="btn-promo">Klaim Promo</a>
+      </div>
+    </div>
+
+    <!-- Card 3: Antar Jemput → image/promo-antjemput.jpg -->
+    <div class="promo-card">
+      <div class="promo-card-top" style="background-image: url('image/promo-antjemput.jpg')">
+        <span class="promo-badge">GRATIS</span>
+        <div class="promo-icon">🚗</div>
+        <div class="promo-title">Antar Jemput Gratis</div>
+      </div>
+      <div class="promo-body">
+        <div class="promo-desc">Setiap pemesanan layanan minimum Rp 75.000 mendapatkan layanan antar jemput gratis dalam radius 5 km.</div>
+        <div class="promo-price-row">
+          <span class="price-old">Rp 20.000</span>
+          <span class="price-new">Gratis!</span>
+        </div>
+        <div class="promo-validity">📅 Berlaku setiap hari · Min. order Rp 75.000</div>
+        <a href="pemesanan.html" class="btn-promo">Pesan Sekarang</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="voucher-section">
+  <h2 class="voucher-title">Punya Kode Voucher?</h2>
+  <p class="voucher-sub">Masukkan kode voucher kamu untuk mendapatkan diskon eksklusif.</p>
+  <div class="voucher-form">
+    <input class="voucher-input" id="voucher-code" type="text" placeholder="Masukkan kode voucher...">
+    <button class="btn-check" onclick="checkVoucher()">Cek Voucher</button>
+  </div>
+  <div class="voucher-result" id="voucher-result"></div>
+</div>
+
+<footer>
+  <div class="footer-logo">Clean<span>Step</span></div>
+  <div class="footer-nav">
+    <a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="galeri.html">Galeri</a>
+    <a href="promo.html">Promo</a><a href="blog.html">Blog</a><a href="pemesanan.html">Pesan</a>
+  </div>
+  <div class="footer-copy">© 2025 CleanStep. Semua hak cipta dilindungi.</div>
+</footer>
+
+<script>
+const target = new Date();
+target.setDate(target.getDate() + 7);
+target.setHours(target.getHours() + 12);
+
+function updateCD() {
+  const diff = target - new Date();
+  if (diff <= 0) return;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+updateCD();
+setInterval(updateCD, 1000);
+
+const vouchers = {
+  'NEWCS30': '✅ Voucher valid! Diskon 30% untuk layanan Fast/Deep Cleaning.',
+  'BUNDLE20': '✅ Voucher valid! Diskon 20% untuk Paket Hemat Lengkap.'
+};
+function checkVoucher() {
+  const code = document.getElementById('voucher-code').value.trim().toUpperCase();
+  const el = document.getElementById('voucher-result');
+  el.textContent = vouchers[code] || '❌ Kode voucher tidak valid atau sudah kadaluarsa.';
+  el.style.color = vouchers[code] ? 'var(--brown-4)' : '#f87171';
+}
+</script>
+</body>
+</html>

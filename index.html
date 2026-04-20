@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanStep - Cuci Sepatu Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- CSS Bersama -->
+<link rel="stylesheet" href="shared.css">
+<!-- CSS Khusus Halaman Ini -->
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Clean<span>Step</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="layanan.html">Layanan</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+    <li><a href="promo.html">Promo</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="pemesanan.html">Pesan</a></li>
+  </ul>
+  <a href="pemesanan.html" class="nav-btn">Pesan Sekarang</a>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero">
+  <div class="slides" id="slides">
+
+    <!-- SLIDE 1
+         Ganti gambar: ubah url() di index.css pada #slide-bg-0
+         atau tambah style inline di sini:
+         style="background-image: url('image/image1.jpg')" -->
+    <div class="slide">
+      <div class="slide-bg" id="slide-bg-0"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-badge">🧼 Premium Since 2022</span>
+        <h1 class="slide-title">Cuci Sepatu Bersih, Tampil Percaya Diri</h1>
+        <p class="slide-desc">Percayakan sepatu kesayanganmu kepada tim profesional kami. Bersih, wangi, dan terawat seperti baru.</p>
+        <div class="hero-btns">
+          <a href="pemesanan.html" class="btn-primary">Pesan Sekarang</a>
+          <a href="layanan.html" class="btn-outline">Lihat Layanan</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2
+         Ganti gambar: ubah url() di index.css pada #slide-bg-1 -->
+    <div class="slide">
+      <div class="slide-bg" id="slide-bg-1"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-badge">🚀 Gratis Antar Jemput</span>
+        <h1 class="slide-title">Jemput di Pintumu, Antar Kembali Bersih</h1>
+        <p class="slide-desc">Layanan antar jemput gratis dalam radius 5 km. Santai di rumah, kami yang urus semuanya.</p>
+        <div class="hero-btns">
+          <a href="pemesanan.html" class="btn-primary">Hubungi Kami</a>
+          <a href="galeri.html" class="btn-outline">Lihat Hasil</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3
+         Ganti gambar: ubah url() di index.css pada #slide-bg-2 -->
+    <div class="slide">
+      <div class="slide-bg" id="slide-bg-2"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-badge">✨ Garansi Kepuasan</span>
+        <h1 class="slide-title">Tidak Puas? Kami Cuci Ulang Gratis!</h1>
+        <p class="slide-desc">Kami berkomitmen memberikan hasil terbaik. Jika kurang memuaskan, kami tangani kembali tanpa biaya tambahan.</p>
+        <div class="hero-btns">
+          <a href="layanan.html" class="btn-primary">Cek Layanan</a>
+          <a href="promo.html" class="btn-outline">Lihat Promo</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="slider-arrow slider-prev" onclick="changeSlide(-1)">&#8592;</button>
+  <button class="slider-arrow slider-next" onclick="changeSlide(1)">&#8594;</button>
+
+  <div class="slider-dots">
+    <button class="dot active" onclick="goSlide(0)"></button>
+    <button class="dot" onclick="goSlide(1)"></button>
+    <button class="dot" onclick="goSlide(2)"></button>
+  </div>
+
+  <div class="upload-hint">
+    <label class="upload-label" for="hero-img-input">📷 Ganti Gambar Slide</label>
+    <input type="file" id="hero-img-input" accept="image/*" onchange="changeHeroImg(this)">
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">2.500+</div><div class="stat-label">Sepatu Dibersihkan</div></div>
+  <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Pelanggan Puas</div></div>
+  <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">Tahun Berpengalaman</div></div>
+  <div class="stat-item"><div class="stat-num">5 KM</div><div class="stat-label">Jangkauan Antar Jemput</div></div>
+</div>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-tag">Keunggulan Kami</span>
+    <h2 class="section-title">Mengapa Memilih CleanStep?</h2>
+    <p class="section-sub">Kami menghadirkan layanan perawatan sepatu terbaik dengan standar kualitas premium dan harga terjangkau.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🛡️</div><div class="why-title">Garansi Cuci Ulang</div><div class="why-desc">Jika hasilnya kurang memuaskan, kami tangani kembali tanpa biaya tambahan.</div></div>
+    <div class="why-card"><div class="why-icon">💬</div><div class="why-title">Konsultasi Gratis</div><div class="why-desc">Dapatkan rekomendasi terbaik dari tim profesional untuk metode perawatan paling tepat.</div></div>
+    <div class="why-card"><div class="why-icon">🚗</div><div class="why-title">Gratis Antar Jemput</div><div class="why-desc">Layanan antar jemput gratis hingga 5 KM dari lokasi kamu, tanpa biaya tambahan.</div></div>
+    <div class="why-card"><div class="why-icon">⭐</div><div class="why-title">Tim Profesional</div><div class="why-desc">Dikerjakan oleh tenaga ahli berpengalaman dengan jaminan kualitas layanan terbaik.</div></div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section services-bg">
+  <div class="section-header">
+    <span class="section-tag">Layanan Kami</span>
+    <h2 class="section-title">Pilihan Paket Perawatan</h2>
+    <p class="section-sub">Dari cuci cepat hingga treatment premium, kami punya solusi untuk setiap kebutuhan sepatumu.</p>
+  </div>
+  <div class="services-grid">
+
+    <!-- Card Fast Cleaning
+         Tambah gambar: <div class="service-img-wrap" style="background-image: url('image/fast-cleaning.jpg')"> -->
+    <a href="layanan.html" style="text-decoration:none;" class="service-card">
+      <div class="service-img-wrap">
+        <img src="image/imagefastcleaning.jpg" alt="Fast Cleaning" style="width: 100%;"
+      </div>
+      
+      </div>
+      <div class="service-body">
+        <div class="service-name">Fast Cleaning</div>
+        <div class="service-desc">Pencucian instan bagian upper & midsole, bisa ditunggu 15-30 menit.</div>
+        <div class="service-price">Rp 30.000 <span>/ pasang</span></div>
+      </div>
+    </a>
+
+    <!-- Card Deep Cleaning
+         Tambah gambar: <div class="service-img-wrap" style="background-image: url('image/deep-cleaning.jpg')"> -->
+    <a href="layanan.html" style="text-decoration:none;" class="service-card">
+     <div class="service-img-wrap">
+        <img src="image/imagedeepcleaning.jpg" alt="Deep Cleaning" style="width: 100%;"</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Deep Cleaning</div>
+        <div class="service-desc">Pembersihan menyeluruh pada seluruh bagian sepatu secara detail.</div>
+        <div class="service-price">Rp 50.000 <span>/ pasang</span></div>
+      </div>
+    </a>
+
+    <!-- Card Premium Treatment
+         Tambah gambar: <div class="service-img-wrap" style="background-image: url('image/premium.jpg')"> -->
+    <a href="layanan.html" style="text-decoration:none;" class="service-card">
+      <div class="service-img-wrap">
+        <img src="image/imagepremiumtreat2.jpg" alt="Premium Treatment" style="width: 100%;"</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Premium Treatment</div>
+        <div class="service-desc">Perawatan khusus untuk material sepatu istimewa dan sensitif.</div>
+        <div class="service-price">Rp 90.000 <span>/ pasang</span></div>
+      </div>
+    </a>
+
+  </div>
+  <div style="text-align:center; margin-top:2rem;">
+    <a href="layanan.html" class="btn-primary">Lihat Semua Layanan</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-tag">Testimoni</span>
+    <h2 class="section-title">Kata Pelanggan Kami</h2>
+    <p class="section-sub">Kepuasan pelanggan adalah prioritas utama kami dalam setiap pekerjaan.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Sepatu Nike Air Max saya yang sudah kusam jadi bersih banget! Pelayanannya ramah dan hasilnya memuaskan. Recommended!"</p>
+      <div class="testi-author"><div class="avatar">AR</div><div><div class="author-name">Andi Rahmat</div><div class="author-loc">Sidoarjo</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Layanan antar jemputnya sangat membantu. Tidak perlu repot keluar rumah. Sepatu kembali bersih dan wangi!"</p>
+      <div class="testi-author"><div class="avatar">DS</div><div><div class="author-name">Dina Safitri</div><div class="author-loc">Surabaya</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★☆</div>
+      <p class="testi-text">"Premium Treatment untuk sepatu kulit saya hasilnya luar biasa! Kelihatan seperti baru lagi. Pasti balik lagi."</p>
+      <div class="testi-author"><div class="avatar">BW</div><div><div class="author-name">Budi Wicaksono</div><div class="author-loc">Gresik</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="cta-title">Tidak Sempat ke Workshop?</h2>
+  <p class="cta-sub">Gunakan layanan antar jemput gratis kami. Tim akan menjemput sepatu langsung ke lokasi kamu!</p>
+  <a href="pemesanan.html" class="btn-white">Hubungi via WhatsApp</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Clean<span>Step</span></div>
+      <p class="footer-desc">Jasa perawatan sepatu premium dengan standar kualitas terbaik. Melayani dengan sepenuh hati sejak 2022.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">wa</a>
+        <a href="#" class="social-btn">fb</a>
+        <a href="#" class="social-btn">tt</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Halaman</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="layanan.html">Layanan</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="promo.html">Promo</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Layanan</div>
+      <ul class="footer-links">
+        <li><a href="layanan.html">Fast Cleaning</a></li>
+        <li><a href="layanan.html">Deep Cleaning</a></li>
+        <li><a href="layanan.html">Premium Treatment</a></li>
+        <li><a href="layanan.html">Unyellowing</a></li>
+        <li><a href="layanan.html">Repaint</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Kontak</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 Jl. Ahmad Yani No.12, Sidoarjo</a></li>
+        <li><a href="#">📞 0812-3456-7890</a></li>
+        <li><a href="#">✉️ hello@cleanstep.id</a></li>
+        <li><a href="#">⏰ Senin – Sabtu 08.00–20.00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 CleanStep. Semua hak cipta dilindungi.</div>
+</footer>
+
+<script>
+  let current = 0;
+  const slides = document.getElementById('slides');
+  const dots = document.querySelectorAll('.dot');
+  let autoplay = setInterval(() => changeSlide(1), 5000);
+
+  function changeSlide(dir) { current = (current + dir + 3) % 3; updateSlider(); resetAutoplay(); }
+  function goSlide(n) { current = n; updateSlider(); resetAutoplay(); }
+  function updateSlider() {
+    slides.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d,i) => d.classList.toggle('active', i === current));
+  }
+  function resetAutoplay() { clearInterval(autoplay); autoplay = setInterval(() => changeSlide(1), 5000); }
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Upload gambar ke slide aktif
+  function changeHeroImg(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const bg = document.getElementById('slide-bg-' + current);
+      if (bg) {
+        bg.style.backgroundImage = `url(${e.target.result})`;
+        bg.style.backgroundSize = 'cover';
+        bg.style.backgroundPosition = 'center';
+      }
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+</script>
+</body>
+</html>

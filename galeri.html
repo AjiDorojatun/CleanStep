@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeri - CleanStep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="galeri.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Clean<span>Step</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="layanan.html">Layanan</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+    <li><a href="promo.html">Promo</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="pemesanan.html">Pesan</a></li>
+  </ul>
+  <a href="pemesanan.html" class="nav-btn">Pesan Sekarang</a>
+</nav>
+
+<div class="page-hero">
+  <span class="page-tag">Galeri Hasil</span>
+  <h1 class="page-title">Sebelum & Sesudah</h1>
+  <p class="page-sub">Lihat transformasi nyata sepatu-sepatu yang telah kami tangani. Hasil bicara lebih keras dari kata-kata.</p>
+</div>
+
+<section class="section">
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterGallery('semua', this)">Semua</button>
+    <button class="filter-btn" onclick="filterGallery('fast-cleaning', this)">Fast Cleaning</button>
+    <button class="filter-btn" onclick="filterGallery('deep-cleaning', this)">Deep Cleaning</button>
+    <button class="filter-btn" onclick="filterGallery('premium', this)">Premium</button>
+    <button class="filter-btn" onclick="filterGallery('unyellowing', this)">Unyellowing</button>
+    <button class="filter-btn" onclick="filterGallery('repaint', this)">Repaint</button>
+  </div>
+
+  <div class="upload-gallery">
+    <label for="gallery-upload">📷 Upload Foto Hasil Kamu</label>
+    <input type="file" id="gallery-upload" accept="image/*" multiple onchange="addToGallery(this)">
+  </div>
+
+  <div class="gallery-grid" id="gallery-grid">
+
+    <!-- ============================================================
+         CARA PASANG GAMBAR DI GALERI:
+         Tambah style="background-image: url('image/namafile.jpg')"
+         pada setiap .gallery-bg, lalu hapus emoji di dalamnya.
+         ============================================================ -->
+
+    <!-- Item 1: Nike Air Max → image/galeri-nike.jpg -->
+    <div class="gallery-item" data-cat="fast-cleaning"
+         onclick="openLightbox('image/galeri-nike.jpg','Nike Air Max','Fast Cleaning - Hasil bersih menyeluruh pada upper dan midsole.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#F8CAA0,#CF8A4F); background-image: url('image/image2.jpg')"></div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Nike Air Max</div><div class="gallery-overlay-tag">Fast Cleaning</div></div>
+    </div>
+
+    <!-- Item 2: Adidas Stan Smith → image/galeri-adidas.jpg -->
+    <div class="gallery-item" data-cat="deep-cleaning"
+         onclick="openLightbox('image/galeri-adidas.jpg','Adidas Stan Smith','Deep Cleaning - Bersih sempurna dari ujung ke ujung.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#F7DBBB,#93502A); background-image: url('image/galeri-adidas.jpg')">✨</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Adidas Stan Smith</div><div class="gallery-overlay-tag">Deep Cleaning</div></div>
+    </div>
+
+    <!-- Item 3: Sepatu Kulit → image/galeri-kulit.jpg -->
+    <div class="gallery-item" data-cat="premium"
+         onclick="openLightbox('image/galeri-kulit.jpg','Sepatu Kulit Formal','Premium Treatment - Perawatan khusus bahan kulit asli.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#301E14,#CF8A4F); background-image: url('image/galeri-kulit.jpg')">💎</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Sepatu Kulit Formal</div><div class="gallery-overlay-tag">Premium Treatment</div></div>
+    </div>
+
+    <!-- Item 4: Converse → image/galeri-converse.jpg -->
+    <div class="gallery-item" data-cat="unyellowing"
+         onclick="openLightbox('image/galeri-converse.jpg','Converse Chuck Taylor','Unyellowing - Sol putih kembali cerah seperti baru.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#F8CAA0,#F7DBBB); background-image: url('image/galeri-converse.jpg')">☀️</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Converse Chuck Taylor</div><div class="gallery-overlay-tag">Unyellowing</div></div>
+    </div>
+
+    <!-- Item 5: Jordan 1 → image/galeri-jordan.jpg -->
+    <div class="gallery-item" data-cat="repaint"
+         onclick="openLightbox('image/galeri-jordan.jpg','Jordan 1 Custom','Repaint - Warna awal dikembalikan sempurna.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#93502A,#301E14); background-image: url('image/galeri-jordan.jpg')">🎨</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Jordan 1 Custom</div><div class="gallery-overlay-tag">Repaint</div></div>
+    </div>
+
+    <!-- Item 6: Vans Old Skool → image/galeri-vans.jpg -->
+    <div class="gallery-item" data-cat="fast-cleaning"
+         onclick="openLightbox('image/galeri-vans.jpg','Vans Old Skool','Fast Cleaning - Bersih cepat, bisa ditunggu.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#F7DBBB,#CF8A4F); background-image: url('image/galeri-vans.jpg')">🥾</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Vans Old Skool</div><div class="gallery-overlay-tag">Fast Cleaning</div></div>
+    </div>
+
+    <!-- Item 7: New Balance → image/galeri-nb.jpg -->
+    <div class="gallery-item" data-cat="deep-cleaning"
+         onclick="openLightbox('image/galeri-nb.jpg','New Balance 574','Deep Cleaning - Detail dan menyeluruh.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#CF8A4F,#93502A); background-image: url('image/galeri-nb.jpg')">👞</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">New Balance 574</div><div class="gallery-overlay-tag">Deep Cleaning</div></div>
+    </div>
+
+    <!-- Item 8: Sepatu Suede → image/galeri-suede.jpg -->
+    <div class="gallery-item" data-cat="premium"
+         onclick="openLightbox('image/galeri-suede.jpg','Sepatu Suede Kantor','Premium Treatment - Suede bersih tanpa kerusakan serat.')">
+      <div class="gallery-bg" style="background: linear-gradient(135deg,#301E14,#93502A); background-image: url('image/galeri-suede.jpg')">🪄</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-title">Sepatu Suede Kantor</div><div class="gallery-overlay-tag">Premium Treatment</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-img" id="lb-img"></div>
+    <div class="lightbox-body">
+      <div class="lightbox-title" id="lb-title"></div>
+      <div class="lightbox-desc" id="lb-desc"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Clean<span>Step</span></div>
+  <p style="font-size:0.88rem;">Jasa perawatan sepatu premium terpercaya.</p>
+  <div class="footer-nav">
+    <a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="galeri.html">Galeri</a>
+    <a href="promo.html">Promo</a><a href="blog.html">Blog</a><a href="pemesanan.html">Pesan</a>
+  </div>
+  <div class="footer-copy">© 2025 CleanStep. Semua hak cipta dilindungi.</div>
+</footer>
+
+<script>
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.style.display = (cat === 'semua' || item.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// openLightbox sekarang menerima path gambar
+function openLightbox(imgSrc, title, desc) {
+  const lb = document.getElementById('lb-img');
+  lb.style.backgroundImage = imgSrc ? `url('${imgSrc}')` : '';
+  lb.style.backgroundSize = 'cover';
+  lb.style.backgroundPosition = 'center';
+  lb.textContent = imgSrc ? '' : '🖼️';
+  document.getElementById('lb-title').textContent = title;
+  document.getElementById('lb-desc').textContent = desc;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('lightbox') || e.target.className === 'lightbox-close') {
+    document.getElementById('lightbox').classList.remove('show');
+  }
+}
+
+function addToGallery(input) {
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.dataset.cat = 'semua';
+      item.innerHTML = `
+        <div class="gallery-bg" style="background-image:url('${e.target.result}');background-size:cover;background-position:center;"></div>
+        <div class="gallery-overlay"><div class="gallery-overlay-title">Foto Kamu</div><div class="gallery-overlay-tag">Upload</div></div>
+      `;
+      document.getElementById('gallery-grid').prepend(item);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+</script>
+</body>
+</html>

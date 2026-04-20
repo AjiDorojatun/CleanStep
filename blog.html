@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - CleanStep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Clean<span>Step</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="layanan.html">Layanan</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+    <li><a href="promo.html">Promo</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="pemesanan.html">Pesan</a></li>
+  </ul>
+  <a href="pemesanan.html" class="nav-btn">Pesan Sekarang</a>
+</nav>
+
+<div class="page-hero">
+  <span class="page-tag">Blog & Tips</span>
+  <h1 class="page-title">Tips & Edukasi Perawatan Sepatu</h1>
+  <p class="page-sub">Temukan panduan, tips, dan informasi terbaru seputar perawatan sepatu dari para ahli kami.</p>
+</div>
+
+<section class="section">
+  <div class="search-bar">
+    <input class="search-input" type="text" placeholder="Cari artikel..." id="search-blog">
+    <button class="search-btn" onclick="searchBlog()">Cari</button>
+  </div>
+  <div class="cats">
+    <button class="cat-btn active" onclick="filterBlog('semua',this)">Semua</button>
+    <button class="cat-btn" onclick="filterBlog('tips',this)">Tips</button>
+    <button class="cat-btn" onclick="filterBlog('informasi',this)">Informasi</button>
+    <button class="cat-btn" onclick="filterBlog('promo',this)">Promo</button>
+  </div>
+
+  <div class="blog-layout">
+    <div class="blog-grid" id="blog-grid">
+
+      <!-- ============================================================
+           CARA PASANG GAMBAR DI CARD BLOG:
+           Tambah style="background-image: url('image/namafile.jpg')"
+           pada setiap .blog-img. Hapus emoji jika sudah pakai foto.
+           ============================================================ -->
+
+      <!-- Artikel 1 → image/blog-noda.jpg -->
+      <div class="blog-card" data-cat="tips">
+        <div class="blog-img" style="background-image: url('image/blog-noda.jpg')">🧼</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-cat">Tips</span><span class="blog-date">08 Apr 2025</span></div>
+          <div class="blog-title">Tips Membasmi Noda Membandel pada Permukaan Sepatu</div>
+          <div class="blog-excerpt">Noda membandel di sepatu putih bisa bikin frustrasi. Tapi jangan panik! Berikut cara tepat menanganinya tanpa merusak material sepatu...</div>
+          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Artikel 2 → image/blog-bahan.jpg -->
+      <div class="blog-card" data-cat="informasi">
+        <div class="blog-img" style="background-image: url('image/blog-bahan.jpg')">👠</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-cat">Informasi</span><span class="blog-date">25 Mar 2025</span></div>
+          <div class="blog-title">Bahan Sepatu Ini Butuh Perawatan yang Ekstra!</div>
+          <div class="blog-excerpt">Tidak semua sepatu bisa diperlakukan sama. Suede, nubuck, dan kulit eksotis butuh teknik perawatan berbeda agar tetap awet...</div>
+          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Artikel 3 → image/blog-mesh.jpg -->
+      <div class="blog-card" data-cat="tips">
+        <div class="blog-img" style="background-image: url('image/blog-mesh.jpg')">⬜</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-cat">Tips</span><span class="blog-date">12 Mar 2025</span></div>
+          <div class="blog-title">Sepatu Mesh Putih Susah Dibersihkan? Ini Penyebabnya</div>
+          <div class="blog-excerpt">Material mesh memiliki pori-pori kecil yang mudah menangkap debu dan noda. Pelajari cara pembersihan yang tepat untuk material ini...</div>
+          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Artikel 4 → image/blog-promo.jpg -->
+      <div class="blog-card" data-cat="promo">
+        <div class="blog-img" style="background-image: url('image/blog-promo.jpg')">🎉</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-cat">Promo</span><span class="blog-date">01 Mar 2025</span></div>
+          <div class="blog-title">Promo Akhir Bulan! Diskon 25% untuk Semua Layanan</div>
+          <div class="blog-excerpt">Momen yang ditunggu-tunggu! Akhir bulan ini kami hadir dengan promo spesial diskon 25% untuk seluruh layanan. Jangan lewatkan...</div>
+          <a href="promo.html" class="blog-read">Lihat Promo →</a>
+        </div>
+      </div>
+
+      <!-- Artikel 5 → image/blog-hujan.jpg -->
+      <div class="blog-card" data-cat="informasi">
+        <div class="blog-img" style="background-image: url('image/blog-hujan.jpg')">🌧️</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-cat">Informasi</span><span class="blog-date">20 Feb 2025</span></div>
+          <div class="blog-title">Cara Merawat Sepatu di Musim Hujan Agar Tidak Cepat Rusak</div>
+          <div class="blog-excerpt">Musim hujan adalah musim paling kejam untuk sepatu. Kelembaban dan lumpur bisa merusak material dan warna jika tidak ditangani dengan benar...</div>
+          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+      <!-- Artikel 6 → image/blog-simpan.jpg -->
+      <div class="blog-card" data-cat="tips">
+        <div class="blog-img" style="background-image: url('image/blog-simpan.jpg')">📦</div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-cat">Tips</span><span class="blog-date">05 Feb 2025</span></div>
+          <div class="blog-title">Cara Menyimpan Sepatu Agar Tidak Berjamur dan Tetap Awet</div>
+          <div class="blog-excerpt">Penyimpanan yang salah bisa merusak sepatu kesayanganmu. Ikuti panduan tepat menyimpan sepatu berdasarkan jenis materialnya...</div>
+          <a href="#" class="blog-read">Baca Selengkapnya →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">Artikel Populer</div>
+        <div class="popular-item"><div class="popular-num">01</div><div class="popular-title">Tips Membasmi Noda Membandel</div></div>
+        <div class="popular-item"><div class="popular-num">02</div><div class="popular-title">Cara Simpan Sepatu Agar Tidak Jamur</div></div>
+        <div class="popular-item"><div class="popular-num">03</div><div class="popular-title">Bahan Sepatu yang Butuh Perawatan Ekstra</div></div>
+        <div class="popular-item"><div class="popular-num">04</div><div class="popular-title">Merawat Sepatu di Musim Hujan</div></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">Topik</div>
+        <div class="tag-cloud">
+          <span class="tag">Cuci Sepatu</span><span class="tag">Tips Merawat</span>
+          <span class="tag">Suede</span><span class="tag">Sneakers</span>
+          <span class="tag">Sepatu Kulit</span><span class="tag">Noda</span>
+          <span class="tag">Unyellowing</span><span class="tag">Repaint</span><span class="tag">Promo</span>
+        </div>
+      </div>
+      <div class="sidebar-card" style="background:var(--brown-3);">
+        <div class="sidebar-title" style="color:var(--white);border-color:var(--brown-1);">Butuh Bantuan?</div>
+        <p style="color:var(--brown-5);font-size:0.85rem;margin-bottom:1rem;line-height:1.6;">Tim kami siap membantu memilih layanan terbaik untuk sepatumu.</p>
+        <a href="pemesanan.html" style="display:block;text-align:center;background:var(--brown-1);color:var(--white);padding:10px;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.88rem;">Konsultasi Gratis</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Clean<span>Step</span></div>
+  <div class="footer-nav">
+    <a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="galeri.html">Galeri</a>
+    <a href="promo.html">Promo</a><a href="blog.html">Blog</a><a href="pemesanan.html">Pesan</a>
+  </div>
+  <div class="footer-copy">© 2025 CleanStep. Semua hak cipta dilindungi.</div>
+</footer>
+
+<script>
+function filterBlog(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.blog-card').forEach(card => {
+    card.style.display = (cat === 'semua' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+function searchBlog() {
+  const q = document.getElementById('search-blog').value.toLowerCase();
+  document.querySelectorAll('.blog-card').forEach(card => {
+    const text = card.querySelector('.blog-title').textContent.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+document.getElementById('search-blog').addEventListener('keypress', e => { if (e.key === 'Enter') searchBlog(); });
+</script>
+</body>
+</html>

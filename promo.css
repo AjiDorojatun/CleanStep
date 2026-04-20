@@ -1,0 +1,106 @@
+/* ================================================
+   promo.css — Halaman Promo CleanStep
+   ================================================ */
+
+/* ---------- PAGE HERO (override warna) ---------- */
+.page-hero {
+  background: linear-gradient(135deg, var(--brown-1) 0%, var(--brown-2) 60%, var(--brown-3) 100%);
+}
+.page-tag {
+  background: rgba(255,255,255,0.2);
+  color: var(--white);
+}
+
+/* ---------- COUNTDOWN ---------- */
+.countdown-wrap { text-align: center; margin-bottom: 3rem; }
+.countdown-label { font-size: 0.88rem; color: var(--brown-2); margin-bottom: 0.8rem; font-weight: 500; }
+.countdown { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cd-box {
+  background: var(--brown-3); color: var(--white);
+  border-radius: 12px; padding: 1rem 1.5rem; min-width: 80px; text-align: center;
+}
+.cd-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--brown-4); }
+.cd-lbl { font-size: 0.7rem; color: var(--brown-5); margin-top: 4px; letter-spacing: 0.5px; }
+
+/* ---------- PROMO CARDS ---------- */
+.promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 2rem; }
+.promo-card {
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--brown-5); background: var(--white); transition: all 0.3s;
+}
+.promo-card:hover { transform: translateY(-6px); box-shadow: 0 16px 45px rgba(207,138,79,0.2); }
+
+/*
+  ============================================================
+  CARA PASANG GAMBAR DI CARD PROMO:
+  Pada setiap .promo-card-top di HTML, tambahkan style inline:
+    style="background-image: url('image/namafile.jpg')"
+
+  Contoh:
+    <div class="promo-card-top"
+         style="background-image: url('image/promo-newmember.jpg')">
+
+  Daftar rekomendasi nama file per promo:
+    Card 1 New Member     → image/promo-newmember.jpg
+    Card 2 Paket Bundling → image/promo-bundling.jpg
+    Card 3 Antar Jemput   → image/promo-antjemput.jpg
+  ============================================================
+*/
+.promo-card-top {
+  padding: 2rem;
+  /* fallback gradient */
+  background: linear-gradient(135deg, var(--brown-2), var(--brown-3));
+  background-size: cover !important;
+  background-position: center !important;
+  text-align: center; position: relative;
+}
+.promo-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--brown-1); color: var(--white);
+  padding: 4px 12px; border-radius: 50px;
+  font-size: 0.75rem; font-weight: 700;
+}
+.promo-icon { font-size: 3.5rem; margin-bottom: 0.8rem; }
+.promo-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); }
+.promo-body { padding: 1.5rem; }
+.promo-desc { color: var(--brown-2); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1rem; }
+.promo-price-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.price-old { text-decoration: line-through; color: #aaa; font-size: 0.9rem; }
+.price-new { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--brown-1); font-weight: 700; }
+.promo-validity { font-size: 0.78rem; color: var(--brown-2); margin-bottom: 1.2rem; }
+.btn-promo {
+  display: block; text-align: center;
+  background: var(--brown-2); color: var(--white);
+  padding: 12px; border-radius: 50px;
+  font-weight: 600; text-decoration: none; transition: all 0.3s; font-size: 0.9rem;
+}
+.btn-promo:hover { background: var(--brown-1); }
+
+/* ---------- VOUCHER SECTION ---------- */
+.voucher-section {
+  background: var(--brown-3); padding: 70px 5%;
+  border-radius: var(--radius); margin: 0 5% 80px;
+}
+.voucher-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); text-align: center; margin-bottom: 0.5rem; }
+.voucher-sub { color: var(--brown-5); text-align: center; font-size: 0.9rem; margin-bottom: 2rem; }
+.voucher-form { display: flex; gap: 1rem; max-width: 500px; margin: 0 auto; flex-wrap: wrap; }
+.voucher-input {
+  flex: 1; padding: 13px 20px; border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08); color: var(--white);
+  font-size: 0.9rem; outline: none;
+  font-family: 'DM Sans', sans-serif; min-width: 200px;
+}
+.voucher-input::placeholder { color: var(--brown-5); }
+.btn-check {
+  background: var(--brown-1); color: var(--white); padding: 13px 28px;
+  border-radius: 50px; border: none; font-weight: 600; cursor: pointer;
+  font-size: 0.9rem; transition: all 0.3s; white-space: nowrap;
+}
+.btn-check:hover { background: #b87840; }
+.voucher-result { color: var(--brown-4); text-align: center; margin-top: 1rem; font-size: 0.9rem; min-height: 24px; }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-btn { display: none; }
+  .voucher-form { flex-direction: column; }
+}
